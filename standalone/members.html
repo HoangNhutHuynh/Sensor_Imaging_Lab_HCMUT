@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>People — Sensor and Imaging Lab</title>
+<meta name="description" content="Principal investigator, members, collaborators and alumni of the Sensor and Imaging Lab, HCMUT.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   Lab Website — stylesheet
+   Chỉnh màu thương hiệu ở phần :root bên dưới.
+   ========================================================================== */
+
+:root {
+  --accent:        #0b5fa5;
+  --accent-soft:   #e8f1fa;
+  --accent-2:      #0d9488;
+
+  --bg:            #ffffff;
+  --bg-alt:        #f6f8fa;
+  --surface:       #ffffff;
+  --text:          #16202b;
+  --text-muted:    #5b6b7c;
+  --border:        #e2e8ef;
+  --shadow:        0 1px 2px rgba(16, 32, 48, .06), 0 8px 24px rgba(16, 32, 48, .06);
+
+  --maxw: 1080px;
+  --radius: 12px;
+  --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+
+html[data-theme="dark"] {
+  --accent:        #64a8e8;
+  --accent-soft:   #14273a;
+  --accent-2:      #2dd4bf;
+
+  --bg:            #0f1720;
+  --bg-alt:        #141d28;
+  --surface:       #16202b;
+  --text:          #e6edf3;
+  --text-muted:    #9bacbd;
+  --border:        #26333f;
+  --shadow:        0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+}
+
+/* --------------------------------------------------------------- base --- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  transition: background .2s ease, color .2s ease;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+h1, h2, h3, h4 {
+  line-height: 1.25;
+  letter-spacing: -.015em;
+  margin: 0 0 .5em;
+  font-weight: 650;
+}
+h1 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); }
+h2 { font-size: clamp(1.45rem, 1.2rem + 1vw, 1.9rem); }
+h3 { font-size: 1.15rem; }
+
+p { margin: 0 0 1em; }
+
+code, kbd, pre {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: .9em;
+}
+
+.wrap { max-width: var(--maxw); margin-inline: auto; padding-inline: 24px; }
+.narrow { max-width: 760px; }
+
+section { padding: 72px 0; }
+section.alt { background: var(--bg-alt); }
+
+.muted { color: var(--text-muted); }
+.center { text-align: center; }
+
+.eyebrow {
+  display: inline-block;
+  font-size: .78rem;
+  font-weight: 650;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: .6em;
+}
+
+.lead { font-size: 1.13rem; color: var(--text-muted); }
+
+/* ------------------------------------------------------------- header --- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 64px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  color: var(--text);
+  margin-right: auto;
+  font-size: 1.03rem;
+}
+.brand:hover { text-decoration: none; }
+.brand .mark {
+  width: 30px; height: 30px;
+  flex: 0 0 30px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  display: grid; place-items: center;
+  color: #fff; font-size: .8rem; font-weight: 800;
+}
+
+.nav-links { display: flex; align-items: center; gap: 4px; }
+.nav-links a {
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: .95rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.nav-links a:hover { background: var(--bg-alt); color: var(--text); text-decoration: none; }
+.nav-links a.active { color: var(--accent); background: var(--accent-soft); }
+
+.icon-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  width: 36px; height: 36px;
+  border-radius: 9px;
+  display: grid; place-items: center;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+}
+.icon-btn:hover { color: var(--text); border-color: var(--accent); }
+
+.nav-toggle { display: none; }
+
+@media (max-width: 820px) {
+  .nav-toggle { display: grid; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    padding: 10px 24px 18px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a { padding: 10px 12px; }
+}
+
+/* --------------------------------------------------------------- hero --- */
+
+.hero {
+  padding: 88px 0 72px;
+  background:
+    radial-gradient(900px 420px at 12% -12%, var(--accent-soft), transparent 70%),
+    var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.hero h1 { max-width: 17ch; }
+.hero .lead { max-width: 62ch; font-size: 1.2rem; }
+
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+.btn {
+  display: inline-block;
+  padding: 11px 22px;
+  border-radius: 9px;
+  font-weight: 600;
+  font-size: .97rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.btn:hover { text-decoration: none; }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-ghost { border-color: var(--border); color: var(--text); background: var(--surface); }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+/* --------------------------------------------------------------- grid --- */
+
+.grid { display: grid; gap: 22px; }
+.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+@media (max-width: 900px) { .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px;
+}
+.card h3 { margin-bottom: .4em; }
+.card p:last-child { margin-bottom: 0; }
+a.card { color: inherit; display: block; transition: border-color .15s, transform .15s, box-shadow .15s; }
+a.card:hover { text-decoration: none; border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow); }
+
+.card .num {
+  font-size: .8rem; font-weight: 700; letter-spacing: .08em;
+  color: var(--accent); text-transform: uppercase;
+}
+
+/* stat blocks */
+.stat { text-align: center; }
+.stat .value {
+  font-size: 2.3rem; font-weight: 700; letter-spacing: -.03em;
+  color: var(--accent); line-height: 1.1;
+}
+.stat .label { font-size: .9rem; color: var(--text-muted); }
+
+/* ------------------------------------------------------------ members --- */
+
+.person { text-align: center; }
+.person .avatar {
+  width: 132px; height: 132px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+}
+.person .avatar.placeholder {
+  display: grid; place-items: center;
+  font-size: 2.1rem; font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  border: none;
+}
+.person .name { font-weight: 650; font-size: 1.05rem; }
+.person .role { font-size: .9rem; color: var(--text-muted); }
+.person .links { font-size: .85rem; margin-top: 6px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+/* ------------------------------------------------------- publications --- */
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.chip {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  padding: 6px 15px;
+  border-radius: 999px;
+  font-size: .88rem;
+  font-weight: 550;
+  cursor: pointer;
+  font-family: inherit;
+}
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+.chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.pub-year {
+  font-size: .82rem; font-weight: 700; letter-spacing: .1em;
+  color: var(--text-muted); text-transform: uppercase;
+  margin: 34px 0 12px; padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.pub-year:first-of-type { margin-top: 0; }
+
+.pub {
+  display: flex; gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+.pub:last-child { border-bottom: none; }
+.pub .idx {
+  flex: 0 0 34px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  font-size: .9rem;
+  padding-top: 2px;
+}
+.pub .title { font-weight: 600; margin-bottom: 3px; }
+.pub .authors { font-size: .92rem; color: var(--text-muted); margin-bottom: 3px; }
+.pub .venue { font-size: .9rem; font-style: italic; color: var(--text-muted); }
+
+/* trích dẫn đầy đủ dạng một khối */
+.pub .citation { font-size: .96rem; color: var(--text-muted); }
+.pub .me { color: var(--text); font-weight: 650; }
+.pub .tags { margin-top: 8px; display: flex; gap: 7px; flex-wrap: wrap; }
+.tag {
+  font-size: .74rem; font-weight: 650; letter-spacing: .03em;
+  padding: 3px 9px; border-radius: 5px;
+  background: var(--accent-soft); color: var(--accent);
+}
+.tag.alt { background: color-mix(in srgb, var(--accent-2) 14%, transparent); color: var(--accent-2); }
+.pub .pub-links { margin-top: 8px; font-size: .86rem; display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* ---------------------------------------------------------- news list --- */
+
+.news-item {
+  display: flex; gap: 18px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.news-item:last-child { border-bottom: none; }
+.news-item time {
+  flex: 0 0 108px;
+  font-size: .87rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  padding-top: 2px;
+}
+.news-item p { margin: 0; }
+
+/* ------------------------------------------------------------- prose --- */
+
+.prose h2 { margin-top: 2em; }
+.prose h2:first-child { margin-top: 0; }
+.prose ul { padding-left: 1.2em; }
+.prose li { margin-bottom: .45em; }
+.prose blockquote {
+  margin: 1.5em 0;
+  padding: 4px 0 4px 20px;
+  border-left: 3px solid var(--accent);
+  color: var(--text-muted);
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+}
+
+/* ------------------------------------------------------------- footer --- */
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: var(--bg-alt);
+  padding: 48px 0 36px;
+  font-size: .93rem;
+  color: var(--text-muted);
+}
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; }
+@media (max-width: 720px) { .footer-grid { grid-template-columns: 1fr; } }
+.site-footer h4 {
+  font-size: .78rem; letter-spacing: .09em; text-transform: uppercase;
+  color: var(--text); margin-bottom: .9em;
+}
+.site-footer ul { list-style: none; margin: 0; padding: 0; }
+.site-footer li { margin-bottom: .45em; }
+.site-footer a { color: var(--text-muted); }
+.site-footer a:hover { color: var(--accent); }
+.copyright {
+  margin-top: 34px; padding-top: 20px;
+  border-top: 1px solid var(--border);
+  font-size: .86rem;
+}
+
+/* -------------------------------------------------------------- misc --- */
+
+.note {
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  border-radius: 10px;
+  padding: 16px 20px;
+  font-size: .93rem;
+}
+
+.contact-line { display: flex; gap: 12px; margin-bottom: 14px; align-items: baseline; }
+.contact-line .k { flex: 0 0 92px; font-weight: 600; font-size: .9rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+</style>
+<script>
+/* Dark mode + mobile nav. Không phụ thuộc thư viện ngoài. */
+(function () {
+  var root = document.documentElement;
+
+  // --- theme -------------------------------------------------------------
+  var saved = null;
+  try { saved = localStorage.getItem('theme'); } catch (e) {}
+  if (saved) {
+    root.setAttribute('data-theme', saved);
+  } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    root.setAttribute('data-theme', 'dark');
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.getElementById('theme-toggle');
+    function sync() {
+      if (!btn) return;
+      var dark = root.getAttribute('data-theme') === 'dark';
+      btn.textContent = dark ? '☀' : '☾';
+      btn.setAttribute('aria-label', dark ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối');
+    }
+    if (btn) {
+      btn.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+      sync();
+    }
+
+    // --- mobile nav ------------------------------------------------------
+    var toggle = document.getElementById('nav-toggle');
+    var links = document.getElementById('nav-links');
+    if (toggle && links) {
+      toggle.addEventListener('click', function () {
+        var open = links.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(open));
+      });
+    }
+
+    // --- đánh dấu mục menu đang mở --------------------------------------
+    var here = location.pathname.split('/').pop() || 'index.html';
+    document.querySelectorAll('#nav-links a').forEach(function (a) {
+      if (a.getAttribute('href') === here) a.classList.add('active');
+    });
+
+    // --- năm hiện tại ở footer ------------------------------------------
+    document.querySelectorAll('.js-year').forEach(function (el) {
+      el.textContent = new Date().getFullYear();
+    });
+  });
+})();
+
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="mark">SAIL</span> Sensor and Imaging Lab</a>
+    <nav id="nav-links" class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="research.html">Research</a>
+      <a href="publications.html">Publications</a>
+      <a href="members.html">People</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme">☾</button>
+    <button id="nav-toggle" class="icon-btn nav-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" style="padding:64px 0 52px">
+  <div class="wrap">
+    <span class="eyebrow">People</span>
+    <h1>Who works here</h1>
+    <p class="lead" style="max-width:62ch">
+      An interdisciplinary group spanning applied physics, biomedical optics, electronics,
+      computational mechanics and machine learning.
+    </p>
+  </div>
+</section>
+
+<!-- =============================================================== PI -->
+<section>
+  <div class="wrap">
+    <h2>Principal Investigator</h2>
+
+    <div class="grid grid-2" style="margin-top:26px;align-items:start">
+      <div class="person" style="text-align:left">
+        <!-- Thay bằng: <img class="avatar" src="assets/img/ttnghia.jpg" alt="Trung Nghia Tran"> -->
+        <div class="avatar placeholder" style="margin-left:0">TN</div>
+        <div class="name" style="font-size:1.2rem">Assoc. Prof. Dr. Tran Trung Nghia</div>
+        <div class="role">Head, Sensor and Imaging Lab<br>Senior Lecturer, Faculty of Applied Science, HCMUT</div>
+        <div class="links" style="justify-content:flex-start">
+          <a href="mailto:ttnghia@hcmut.edu.vn">ttnghia@hcmut.edu.vn</a>
+          <a href="https://scholar.google.com/" rel="noopener">Scholar</a>
+        </div>
+      </div>
+
+      <div class="prose">
+        <p>
+          Trung Nghia Tran received his PhD in Bioengineering and Bioinformatics from Hokkaido University
+          in 2014, with a dissertation on realising 3D image reconstruction from transillumination images
+          of animal bodies. He was appointed Associate Professor in 2024.
+        </p>
+        <p>
+          His research began in biomedical optics — scattering suppression, optical CT, and low-level laser
+          therapy — and has since extended to electrical impedance tomography, microwave imaging, deep
+          learning for medical images, and optical and electrochemical biosensors. He has authored
+          <a href="publications.html">121 publications</a> and led or participated in 15 funded projects.
+        </p>
+        <p>
+          He previously served as Vice Dean of the Faculty of Applied Science (2018–2024) and has held
+          programme committee roles for ISIPS, ISAS and ISET, with editorial work for special issues of
+          the <em>Vietnam Journal of Science and Technology</em> and <em>Science and Technology Development Journal</em>.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid grid-4" style="margin-top:36px">
+      <div class="stat"><div class="value">2014</div><div class="label">PhD, Hokkaido University</div></div>
+      <div class="stat"><div class="value">2024</div><div class="label">Associate Professor</div></div>
+      <div class="stat"><div class="value">121</div><div class="label">Publications</div></div>
+      <div class="stat"><div class="value">4</div><div class="label">Awards</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================== MEMBERS -->
+<section class="alt">
+  <div class="wrap">
+    <h2>Lab members</h2>
+    <p class="lead narrow" style="margin-bottom:28px">
+      Listed by the research thread they lead or contribute to most.
+    </p>
+
+    <div class="grid grid-4">
+
+      <div class="person">
+        <div class="avatar placeholder">AT</div>
+        <div class="name">Tran Anh Tu</div>
+        <div class="role">Optical imaging · laser therapy</div>
+      </div>
+
+      <div class="person">
+        <div class="avatar placeholder">HN</div>
+        <div class="name">Huynh Hoang Nhut</div>
+        <div class="role">Deep learning · EIT · medical image analysis</div>
+      </div>
+
+      <div class="person">
+        <div class="avatar placeholder">NA</div>
+        <div class="name">Dang Nguyen Ngoc An</div>
+        <div class="role">Transillumination imaging · optical CT</div>
+      </div>
+
+      <div class="person">
+        <div class="avatar placeholder">QT</div>
+        <div class="name">Nguyen Diep Quoc Tuan</div>
+        <div class="role">EIT reconstruction algorithms</div>
+      </div>
+
+      <div class="person">
+        <div class="avatar placeholder">HD</div>
+        <div class="name">Trinh Tran Hong Duyen</div>
+        <div class="role">Laser therapy · food quality imaging</div>
+      </div>
+
+      <div class="person">
+        <div class="avatar placeholder">MQ</div>
+        <div class="name">Cao Dinh Minh Quan</div>
+        <div class="role">EIT instrumentation · phantom studies</div>
+      </div>
+
+      <div class="person">
+        <div class="avatar placeholder">QT</div>
+        <div class="name">Ha Quy Tan</div>
+        <div class="role">NIR spectroscopy · Monte Carlo simulation</div>
+      </div>
+
+      <div class="person">
+        <div class="avatar placeholder">TV</div>
+        <div class="name">Huynh Thanh Ven</div>
+        <div class="role">Non-invasive glucose sensing</div>
+      </div>
+
+      <div class="person">
+        <div class="avatar placeholder">TT</div>
+        <div class="name">Tran Trung Tin</div>
+        <div class="role">Photoelectrochemical sensing · materials</div>
+      </div>
+
+      <div class="person">
+        <div class="avatar placeholder">PA</div>
+        <div class="name">Dam Phuong Anh</div>
+        <div class="role">Vein depth estimation · CNN architectures</div>
+      </div>
+
+      <div class="person">
+        <div class="avatar placeholder">DK</div>
+        <div class="name">Trinh Vo Dang Khoa</div>
+        <div class="role">Tissue optics simulation · COMSOL</div>
+      </div>
+
+      <div class="person">
+        <div class="avatar placeholder">TN</div>
+        <div class="name">Phan Van To Ni</div>
+        <div class="role">Optical CT · deep learning through turbid media</div>
+      </div>
+
+    </div>
+
+    <div class="note" style="margin-top:30px">
+      Roles above are inferred from co-authorship on lab publications. Please correct titles
+      (PhD student, MSc student, research assistant) and add photos before publishing the site.
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== COLLABORATORS -->
+<section>
+  <div class="wrap narrow prose">
+    <h2>Long-term collaborators</h2>
+    <ul>
+      <li><strong>Prof. Koichi Shimizu</strong> — Hokkaido University / Waseda University, Japan. Transillumination imaging and optical CT; co-author on 30 papers.</li>
+      <li><strong>Prof. Congo Tak Shing Ching</strong> — National Chung Hsing University, Taiwan. Bioimpedance, wearable sensing and biomedical instrumentation.</li>
+      <li><strong>Dr. Takeshi Namita, Dr. Yuji Kato</strong> — Hokkaido University. Biomedical photonics.</li>
+      <li><strong>Prof. Hyoungsuk Yoo</strong> — bioelectromagnetics and impedance system design.</li>
+      <li><strong>Prof. Pin-Chuan Chen</strong> — microfluidics and micropump design.</li>
+      <li><strong>Assoc. Prof. Truong Tich Thien, Dr. Nguyen Thanh Nha</strong> — HCMUT, computational mechanics for biomedical structures.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- =========================================================== ALUMNI -->
+<section class="alt">
+  <div class="wrap narrow prose">
+    <h2>Graduate supervision</h2>
+    <ul>
+      <li><strong>Dang Nguyen Ngoc An</strong> — PhD, in progress. <em>Development toward breast tumour diagnosis using infrared imaging.</em></li>
+      <li><strong>Nguyen Thi Hong Hanh</strong> — MSc, 2016. Low-level semiconductor laser therapy for sciatica.</li>
+      <li><strong>Tu Vinh Thong</strong> — BEng, 2017. Low-level laser therapy for suppurative otitis media.</li>
+      <li><strong>Nguyen Thanh Duy</strong> — BEng, 2017. Low-level laser therapy for simple goitre.</li>
+      <li><strong>Tran Xuan Khoa</strong> — BEng, 2018. Low-level laser therapy for scald burns.</li>
+      <li><strong>Luong Nhat Triet</strong> — BEng, 2018. Low-level laser therapy for periodontitis.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- =========================================================== AWARDS -->
+<section>
+  <div class="wrap narrow prose">
+    <h2>Awards</h2>
+    <ul>
+      <li><strong>IEEE ECBIOS 2024 Best Paper Award</strong> — Taiwan, 2024.</li>
+      <li><strong>Finalist, Best Presentation Award</strong> — ISIPS 2019, Waseda University, Japan.</li>
+      <li><strong>Medal for the Cause of Vietnamese Science and Technology Associations</strong> — VUSTA, 2018.</li>
+      <li><strong>Excellent Paper Award</strong> — ISIPS 2017, Waseda University, Japan.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>Sensor and Imaging Lab</h4>
+        <p>Faculty of Applied Science<br>
+        Ho Chi Minh City University of Technology (HCMUT), VNU-HCM<br>
+        268 Ly Thuong Kiet St., Dien Hong Ward, Ho Chi Minh City, Vietnam</p>
+      </div>
+      <div>
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="publications.html">Publications</a></li>
+          <li><a href="members.html">People</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Elsewhere</h4>
+        <ul>
+          <li><a href="mailto:ttnghia@hcmut.edu.vn">ttnghia@hcmut.edu.vn</a></li>
+          <li><a href="https://scholar.google.com/" rel="noopener">Google Scholar</a></li>
+          <li><a href="https://hcmut.edu.vn/" rel="noopener">HCMUT</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">© <span class="js-year">2026</span> Sensor and Imaging Lab, HCMUT. Static site hosted on GitHub Pages.</div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publications — Sensor and Imaging Lab</title>
+<meta name="description" content="Complete list of 121 publications from the Sensor and Imaging Lab, HCMUT, filterable by venue type and research topic.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   Lab Website — stylesheet
+   Chỉnh màu thương hiệu ở phần :root bên dưới.
+   ========================================================================== */
+
+:root {
+  --accent:        #0b5fa5;
+  --accent-soft:   #e8f1fa;
+  --accent-2:      #0d9488;
+
+  --bg:            #ffffff;
+  --bg-alt:        #f6f8fa;
+  --surface:       #ffffff;
+  --text:          #16202b;
+  --text-muted:    #5b6b7c;
+  --border:        #e2e8ef;
+  --shadow:        0 1px 2px rgba(16, 32, 48, .06), 0 8px 24px rgba(16, 32, 48, .06);
+
+  --maxw: 1080px;
+  --radius: 12px;
+  --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+
+html[data-theme="dark"] {
+  --accent:        #64a8e8;
+  --accent-soft:   #14273a;
+  --accent-2:      #2dd4bf;
+
+  --bg:            #0f1720;
+  --bg-alt:        #141d28;
+  --surface:       #16202b;
+  --text:          #e6edf3;
+  --text-muted:    #9bacbd;
+  --border:        #26333f;
+  --shadow:        0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+}
+
+/* --------------------------------------------------------------- base --- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  transition: background .2s ease, color .2s ease;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+h1, h2, h3, h4 {
+  line-height: 1.25;
+  letter-spacing: -.015em;
+  margin: 0 0 .5em;
+  font-weight: 650;
+}
+h1 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); }
+h2 { font-size: clamp(1.45rem, 1.2rem + 1vw, 1.9rem); }
+h3 { font-size: 1.15rem; }
+
+p { margin: 0 0 1em; }
+
+code, kbd, pre {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: .9em;
+}
+
+.wrap { max-width: var(--maxw); margin-inline: auto; padding-inline: 24px; }
+.narrow { max-width: 760px; }
+
+section { padding: 72px 0; }
+section.alt { background: var(--bg-alt); }
+
+.muted { color: var(--text-muted); }
+.center { text-align: center; }
+
+.eyebrow {
+  display: inline-block;
+  font-size: .78rem;
+  font-weight: 650;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: .6em;
+}
+
+.lead { font-size: 1.13rem; color: var(--text-muted); }
+
+/* ------------------------------------------------------------- header --- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 64px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  color: var(--text);
+  margin-right: auto;
+  font-size: 1.03rem;
+}
+.brand:hover { text-decoration: none; }
+.brand .mark {
+  width: 30px; height: 30px;
+  flex: 0 0 30px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  display: grid; place-items: center;
+  color: #fff; font-size: .8rem; font-weight: 800;
+}
+
+.nav-links { display: flex; align-items: center; gap: 4px; }
+.nav-links a {
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: .95rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.nav-links a:hover { background: var(--bg-alt); color: var(--text); text-decoration: none; }
+.nav-links a.active { color: var(--accent); background: var(--accent-soft); }
+
+.icon-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  width: 36px; height: 36px;
+  border-radius: 9px;
+  display: grid; place-items: center;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+}
+.icon-btn:hover { color: var(--text); border-color: var(--accent); }
+
+.nav-toggle { display: none; }
+
+@media (max-width: 820px) {
+  .nav-toggle { display: grid; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    padding: 10px 24px 18px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a { padding: 10px 12px; }
+}
+
+/* --------------------------------------------------------------- hero --- */
+
+.hero {
+  padding: 88px 0 72px;
+  background:
+    radial-gradient(900px 420px at 12% -12%, var(--accent-soft), transparent 70%),
+    var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.hero h1 { max-width: 17ch; }
+.hero .lead { max-width: 62ch; font-size: 1.2rem; }
+
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+.btn {
+  display: inline-block;
+  padding: 11px 22px;
+  border-radius: 9px;
+  font-weight: 600;
+  font-size: .97rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.btn:hover { text-decoration: none; }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-ghost { border-color: var(--border); color: var(--text); background: var(--surface); }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+/* --------------------------------------------------------------- grid --- */
+
+.grid { display: grid; gap: 22px; }
+.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+@media (max-width: 900px) { .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px;
+}
+.card h3 { margin-bottom: .4em; }
+.card p:last-child { margin-bottom: 0; }
+a.card { color: inherit; display: block; transition: border-color .15s, transform .15s, box-shadow .15s; }
+a.card:hover { text-decoration: none; border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow); }
+
+.card .num {
+  font-size: .8rem; font-weight: 700; letter-spacing: .08em;
+  color: var(--accent); text-transform: uppercase;
+}
+
+/* stat blocks */
+.stat { text-align: center; }
+.stat .value {
+  font-size: 2.3rem; font-weight: 700; letter-spacing: -.03em;
+  color: var(--accent); line-height: 1.1;
+}
+.stat .label { font-size: .9rem; color: var(--text-muted); }
+
+/* ------------------------------------------------------------ members --- */
+
+.person { text-align: center; }
+.person .avatar {
+  width: 132px; height: 132px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+}
+.person .avatar.placeholder {
+  display: grid; place-items: center;
+  font-size: 2.1rem; font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  border: none;
+}
+.person .name { font-weight: 650; font-size: 1.05rem; }
+.person .role { font-size: .9rem; color: var(--text-muted); }
+.person .links { font-size: .85rem; margin-top: 6px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+/* ------------------------------------------------------- publications --- */
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.chip {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  padding: 6px 15px;
+  border-radius: 999px;
+  font-size: .88rem;
+  font-weight: 550;
+  cursor: pointer;
+  font-family: inherit;
+}
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+.chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.pub-year {
+  font-size: .82rem; font-weight: 700; letter-spacing: .1em;
+  color: var(--text-muted); text-transform: uppercase;
+  margin: 34px 0 12px; padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.pub-year:first-of-type { margin-top: 0; }
+
+.pub {
+  display: flex; gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+.pub:last-child { border-bottom: none; }
+.pub .idx {
+  flex: 0 0 34px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  font-size: .9rem;
+  padding-top: 2px;
+}
+.pub .title { font-weight: 600; margin-bottom: 3px; }
+.pub .authors { font-size: .92rem; color: var(--text-muted); margin-bottom: 3px; }
+.pub .venue { font-size: .9rem; font-style: italic; color: var(--text-muted); }
+
+/* trích dẫn đầy đủ dạng một khối */
+.pub .citation { font-size: .96rem; color: var(--text-muted); }
+.pub .me { color: var(--text); font-weight: 650; }
+.pub .tags { margin-top: 8px; display: flex; gap: 7px; flex-wrap: wrap; }
+.tag {
+  font-size: .74rem; font-weight: 650; letter-spacing: .03em;
+  padding: 3px 9px; border-radius: 5px;
+  background: var(--accent-soft); color: var(--accent);
+}
+.tag.alt { background: color-mix(in srgb, var(--accent-2) 14%, transparent); color: var(--accent-2); }
+.pub .pub-links { margin-top: 8px; font-size: .86rem; display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* ---------------------------------------------------------- news list --- */
+
+.news-item {
+  display: flex; gap: 18px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.news-item:last-child { border-bottom: none; }
+.news-item time {
+  flex: 0 0 108px;
+  font-size: .87rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  padding-top: 2px;
+}
+.news-item p { margin: 0; }
+
+/* ------------------------------------------------------------- prose --- */
+
+.prose h2 { margin-top: 2em; }
+.prose h2:first-child { margin-top: 0; }
+.prose ul { padding-left: 1.2em; }
+.prose li { margin-bottom: .45em; }
+.prose blockquote {
+  margin: 1.5em 0;
+  padding: 4px 0 4px 20px;
+  border-left: 3px solid var(--accent);
+  color: var(--text-muted);
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+}
+
+/* ------------------------------------------------------------- footer --- */
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: var(--bg-alt);
+  padding: 48px 0 36px;
+  font-size: .93rem;
+  color: var(--text-muted);
+}
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; }
+@media (max-width: 720px) { .footer-grid { grid-template-columns: 1fr; } }
+.site-footer h4 {
+  font-size: .78rem; letter-spacing: .09em; text-transform: uppercase;
+  color: var(--text); margin-bottom: .9em;
+}
+.site-footer ul { list-style: none; margin: 0; padding: 0; }
+.site-footer li { margin-bottom: .45em; }
+.site-footer a { color: var(--text-muted); }
+.site-footer a:hover { color: var(--accent); }
+.copyright {
+  margin-top: 34px; padding-top: 20px;
+  border-top: 1px solid var(--border);
+  font-size: .86rem;
+}
+
+/* -------------------------------------------------------------- misc --- */
+
+.note {
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  border-radius: 10px;
+  padding: 16px 20px;
+  font-size: .93rem;
+}
+
+.contact-line { display: flex; gap: 12px; margin-bottom: 14px; align-items: baseline; }
+.contact-line .k { flex: 0 0 92px; font-weight: 600; font-size: .9rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+</style>
+<script>
+/* Dark mode + mobile nav. Không phụ thuộc thư viện ngoài. */
+(function () {
+  var root = document.documentElement;
+
+  // --- theme -------------------------------------------------------------
+  var saved = null;
+  try { saved = localStorage.getItem('theme'); } catch (e) {}
+  if (saved) {
+    root.setAttribute('data-theme', saved);
+  } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    root.setAttribute('data-theme', 'dark');
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.getElementById('theme-toggle');
+    function sync() {
+      if (!btn) return;
+      var dark = root.getAttribute('data-theme') === 'dark';
+      btn.textContent = dark ? '☀' : '☾';
+      btn.setAttribute('aria-label', dark ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối');
+    }
+    if (btn) {
+      btn.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+      sync();
+    }
+
+    // --- mobile nav ------------------------------------------------------
+    var toggle = document.getElementById('nav-toggle');
+    var links = document.getElementById('nav-links');
+    if (toggle && links) {
+      toggle.addEventListener('click', function () {
+        var open = links.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(open));
+      });
+    }
+
+    // --- đánh dấu mục menu đang mở --------------------------------------
+    var here = location.pathname.split('/').pop() || 'index.html';
+    document.querySelectorAll('#nav-links a').forEach(function (a) {
+      if (a.getAttribute('href') === here) a.classList.add('active');
+    });
+
+    // --- năm hiện tại ở footer ------------------------------------------
+    document.querySelectorAll('.js-year').forEach(function (el) {
+      el.textContent = new Date().getFullYear();
+    });
+  });
+})();
+
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="mark">SAIL</span> Sensor and Imaging Lab</a>
+    <nav id="nav-links" class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="research.html">Research</a>
+      <a href="publications.html">Publications</a>
+      <a href="members.html">People</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme">☾</button>
+    <button id="nav-toggle" class="icon-btn nav-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" style="padding:64px 0 48px">
+  <div class="wrap">
+    <span class="eyebrow">Publications</span>
+    <h1>121 publications, 2007–2026</h1>
+    <p class="lead" style="max-width:62ch">
+      Journal articles, conference proceedings, and book chapters. Impact factors and indexing status are
+      taken from the lab's official record. See also
+      <a href="https://scholar.google.com/" rel="noopener">Google Scholar</a>.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+
+    <div style="margin-bottom:8px"><span class="eyebrow" style="margin-bottom:0">Venue</span></div>
+    <div class="filters" id="kind-filters">
+      <button class="chip active" data-filter="all" type="button">All</button>
+      <button class="chip" data-filter="intl-journal" type="button">International journals &amp; proceedings</button>
+      <button class="chip" data-filter="intl-conf" type="button">International conferences</button>
+      <button class="chip" data-filter="dom-journal" type="button">Domestic journals</button>
+      <button class="chip" data-filter="dom-conf" type="button">Domestic conferences</button>
+    </div>
+
+    <div style="margin-bottom:8px"><span class="eyebrow" style="margin-bottom:0">Topic</span></div>
+    <div class="filters" id="topic-filters">
+      <button class="chip active" data-filter="all" type="button">All topics</button>
+      <button class="chip" data-filter="Optics" type="button">Optical imaging</button>
+      <button class="chip" data-filter="EIT" type="button">EIT</button>
+      <button class="chip" data-filter="MWT" type="button">Microwave</button>
+      <button class="chip" data-filter="AI" type="button">Deep learning</button>
+      <button class="chip" data-filter="Sensing" type="button">Sensing</button>
+      <button class="chip" data-filter="Laser" type="button">Laser therapy</button>
+      <button class="chip" data-filter="none" type="button">Other</button>
+    </div>
+
+    <p id="pub-count" class="muted" style="font-size:.92rem;margin-bottom:6px"></p>
+
+    <div id="pub-list">
+      <p class="muted">Loading publication list…</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>Sensor and Imaging Lab</h4>
+        <p>Faculty of Applied Science<br>
+        Ho Chi Minh City University of Technology (HCMUT), VNU-HCM<br>
+        268 Ly Thuong Kiet St., Dien Hong Ward, Ho Chi Minh City, Vietnam</p>
+      </div>
+      <div>
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="publications.html">Publications</a></li>
+          <li><a href="members.html">People</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Elsewhere</h4>
+        <ul>
+          <li><a href="mailto:ttnghia@hcmut.edu.vn">ttnghia@hcmut.edu.vn</a></li>
+          <li><a href="https://scholar.google.com/" rel="noopener">Google Scholar</a></li>
+          <li><a href="https://hcmut.edu.vn/" rel="noopener">HCMUT</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">© <span class="js-year">2026</span> Sensor and Imaging Lab, HCMUT. Static site hosted on GitHub Pages.</div>
+  </div>
+</footer>
+
+<script>
+/* ===========================================================================
+   DANH MUC CONG BO — sinh tu dong tu ly lich khoa hoc.
+   Sinh lai:  python tools/gen_publications.py <ly-lich.docx>
+   Them bai le: chen mot khoi {...} vao dau mang PUBLICATIONS.
+   ======================================================================== */
+
+var HIGHLIGHT_AUTHORS = ["Trung Nghia TRAN", "Trần Trung Nghia", "Trung-Nghia Tran", "Nghia Trung Tran", "Tran Trung Nghia", "Trần Trung Nghĩa", "Nghia Tran Trung", "Trung Nghia Tran", "Tran TrungNghia", "T.T. Nghĩa", "TT. Nghĩa", "T.T.Nghĩa"];
+
+var PUBLICATIONS = [
+  {"year": 2026, "kind": "intl-journal", "citation": "Dang Khoa Trinh Vo, Anh Thu Pham Nguyen, Duc Manh Nguyen, Van Thanh Dang, The Thuong Nguyen, Hong Duyen Trinh Tran and Trung Nghia Tran, Modeling Light Propagation Through Finger Tissue for Sensor Alignment in Transmission Mode, Journal of Physics: Conference Series, 3180, 012012, 2026", "index": "Scopus: Conference series", "if": 0.56, "tags": ["Optics", "Sensing"]},
+  {"year": 2026, "kind": "intl-conf", "citation": "Dang Khoa Trinh Vo, Hai Anh Nguyen Thi, Trung Thach Nguyen, Ngoc Nhu Phan Thi, Thanh Ven Huynh, Hoang Nhut Huynh, Quoc Tuan Nguyen Diep, Anh Tu Tran, Thien Hau Tran, Hong Duyen Trinh Tran, Ngoc An Dang Nguyen, Trung Nghia Tran, Simulating Interstitial Laser Therapy in The Knee For Rheumatoid Arthritis Treatment Using Comsol Multiphysics, The 13th International Conference on Photonics and Applications (ICPA-13) , 2026, ()", "index": "", "if": null, "tags": ["Optics", "Laser"]},
+  {"year": 2026, "kind": "intl-journal", "citation": "Minh Quan Cao Dinh, Hoang Nhut Huynh, Tan Loc Huynh, Thanh Ven Huynh, Dinh Tuyen Nguyen and Trung Nghia Tran, Evaluation of Absolute and Real Signal Values in Reconstruction of Electrical Impedance Tomography Images, Engineering Proceedings, 129 (1), 19, 2026", "index": "Scopus: Conference series", "if": 0.22, "tags": ["EIT"]},
+  {"year": 2026, "kind": "intl-conf", "citation": "Ngoc Nhu Phan Thi, Thanh Ven Huynh, Hai Anh Nguyen Thi, Dang Khoa Trinh Vo, Hoang Nhut Huynh, Quoc Tuan Nguyen Diep, Anh Tu Tran, Thien Hau Tran, Hong Duyen Trinh Tran, Minh Hoang Phan, Ngoc An Dang Nguyen, Trung Nghia Tran, Modeling Light Propagation in The Knee For Rheumatoid Arthritis Treatment Using Comsol Multiphysics, The 13th International Conference on Photonics and Applications (ICPA-13) , 2026, ()", "index": "", "if": null, "tags": ["Optics", "Laser"]},
+  {"year": 2026, "kind": "intl-journal", "citation": "Thanh Ven Huynh, Anh Thu Pham Nguyen, Duc Manh Nguyen, Van Thanh Dang, The Thuong Nguyen, Phuong Thanh Pham Thi, Ngoc An Dang Nguyen, Anh Tu Tran, Hong Duyen Trinh Tran and Trung Nghia Tran, Evaluation of Wavelength Efficiency for Non-Invasive Blood Glucose Measurement in Transmission Mode, Journal of Physics: Conference Series, 3180, 012016, 2026", "index": "Scopus: Conference series", "if": 0.56, "tags": ["Sensing"]},
+  {"year": 2025, "kind": "intl-journal", "citation": "Anh Thu Pham Nguyen, Thanh Ven Huynh, Hoang Nhut Huynh, Thien Hau Tran, Minh Hoang Phan, Hoang Van Nguyen Thi, Anh Tu Lai Le, Ngoc An Dang Nguyen, Phuong Thanh Pham Thi, The Thuong Nguyen, Van Thanh Dang, Duc Manh Nguyen, Hong Duyen Trinh Tran, and Trung Nghia Tran, The open-source multi-wavelength non-invasive blood glucose sensing system, Springer Nature Scientific Reports, 15, 1, 45731, 2025", "index": "Web of Science: SCIE", "if": 3.9, "tags": ["Sensing"]},
+  {"year": 2025, "kind": "intl-journal", "citation": "Aquib Raza, Congo Tak Shing Ching, Peng-Ta Liu, Thien-Luan Phan, Ngoc-Luan Tran, Ha Anh T. Nguyen, Mohammad Rameez, Hung-Chung Li, Dao Nguyen Phuong Linh, Nguyen Van Hieu and Trung Nghia Tran, Enhancing Diagnostic Accuracy for Knee Osteoarthritis Using a Deep Learning Approach, Journal of Physics: Conference Series, 2949, 012015, 2025", "index": "Scopus: Conference series", "if": 0.482, "tags": ["AI"]},
+  {"year": 2025, "kind": "intl-journal", "citation": "Duy Khanh Dinh Hoang, Trung Nghia Tran, Thien Tich Truong, Thanh Nha Nguyen, Simulation of Mechanical Behavior for Human Skin Using Finite Element Method with the Third-Order Ogden Hyperelastic Model, IFMBE Proceedings / BME 2024: 10th International Conference on the Development of Biomedical Engineering in Vietnam (BME10) , 122, 928–939, 2025", "index": "Scopus: Conference series", "if": 0.17, "tags": []},
+  {"year": 2025, "kind": "intl-journal", "citation": "Hoang Nhut Huynh, An Dang Nguyen Ngoc, Trung An Dang Nguyen, Minh Hoang Phan, Van Chinh Nguyen and Trung Nghia Tran, Classification of Lumbar Spine Degeneration Using Vision Transformer with the RSNA Dataset, Journal of Physics: Conference Series, 2949, 012016, 2025", "index": "Scopus: Conference series", "if": 0.482, "tags": ["AI"]},
+  {"year": 2025, "kind": "intl-journal", "citation": "Hoang Nhut Huynh, Quoc Tuan Nguyen Diep, Anh Tu Tran, Dinh Tuyen Nguyen, Hyoungsuk Yoo, Congo Tak Shing Ching, Trung Nghia Tran, Cole Parameter Estimation for Calibrating the Electrical Impedance Tomography System, IEEE Access, 13, 198423 - 198440, 2025", "index": "Web of Science: SCIE", "if": 3.6, "tags": ["EIT"]},
+  {"year": 2025, "kind": "intl-conf", "citation": "Hoang Nhut Huynh; Quoc Tuan Nguyen Diep; Minh Quan Cao Dinh; Anh Tu Tran; Congo Tak-Shing Ching; Trung Nghia Tran, Investigating Variances in Conductivity Contrast Across Different Frequencies by Electrical Impedance Tomography, 2024 IEEE 6th Eurasia Conference on Biomedical Engineering, Healthcare and Sustainability (ECBIOS), 2025, Tainan(Đài Loan)", "index": "IEEE", "if": null, "tags": ["EIT"]},
+  {"year": 2025, "kind": "intl-conf", "citation": "Huy Bao Bui Minh; Hoang Nhut Huynh; Huyen Tran Nguyen Thi; Congo Tak Shing Ching; Trung Nghia Tran, Investigation of Breast Tumor Size Effects for Microwave Breast Imaging with Ultra-Wideband Microstrip Antenna, 2025 IEEE MTT-S International Microwave Biomedical Conference (IMBioC), 2025, Kaohsiung(Đài Loan)", "index": "IEEE", "if": null, "tags": ["MWT"]},
+  {"year": 2025, "kind": "intl-journal", "citation": "Phuong Anh Dam, Tan Loc Huynh, Hoang Nhut Huynh, Anh Tu Tran, Trung Nghia Tran, A Comparative Study of Convolutional Neural Network Architectures for Estimating the Depth of Vein Structures in Near-Infrared Transillumination Imaging, IEEE Access, 13, 195704-195718, 2025", "index": "Web of Science: SCIE", "if": 3.6, "tags": ["AI", "Optics"]},
+  {"year": 2025, "kind": "intl-journal", "citation": "Quoc Huy Nguyen, Phuong Anh Dam, Quy Tan Ha, Hong Duyen Trinh Tran, Hoang Nhut Huynh, Thanh Nha Nguyen & Trung Nghia Tran, Study on Transillumination Method of Breast in Hemispherical Model with Abnormal Tissue, IFMBE Proceedings / BME 2024: 10th International Conference on the Development of Biomedical, 122, 1020–1029, 2025", "index": "Scopus: Conference series", "if": 0.17, "tags": ["Optics"]},
+  {"year": 2025, "kind": "intl-journal", "citation": "Quoc Tuan Nguyen Diep, Hoang Nhut Huynh, Thanh Ven Huynh, Minh Quan Cao Dinh, Anh Tu Tran and Trung Nghia Tran, Impact of ISTA and FISTA iterative optimization algorithms on electrical impedance tomography image reconstruction, Journal of Electrical Bioimpedance, 16 (1), 11 - 22, 2025", "index": "Scopus: Journal", "if": 1.36, "tags": ["EIT"]},
+  {"year": 2025, "kind": "intl-journal", "citation": "Quoc Tuan Nguyen Diep, Minh Quan Cao Dinh, Anh Tu Tran, Hoang Nhut Huynh, Congo Tak Shing Ching & Trung Nghia Tran, Evaluation of Frequency-Based Image Reconstruction Algorithms in Electrical Impedance Tomography: A Phantom Study, IFMBE Proceedings / BME 2024: 10th International Conference on the Development of Biomedical, 122, 437–446, 2025", "index": "Scopus: Conference series", "if": 0.17, "tags": ["EIT"]},
+  {"year": 2025, "kind": "intl-journal", "citation": "Quoc Tuan Nguyen Diep, Minh Quan Cao Dinh, Hoang Nhut Huynh, Anh Tu Tran, Tich Thien Truong & Trung Nghia Tran, Frequency-Based Discrimination of Conductive Objects for Electrical Impedance Tomography, IFMBE Proceedings / BME 2024: 10th International Conference on the Development of Biomedical, 122, 1108–1122, 2025", "index": "Scopus: Conference series", "if": 0.17, "tags": ["EIT"]},
+  {"year": 2025, "kind": "intl-conf", "citation": "Quy Tan Ha; Anh Tu Tran; Trung Nghia Tran; Hong Duyen Trinh Tran, Design of a Low-Cost Laser-Induced Light Backscattering Imaging System for Food Quality Assessment, 2024 IEEE 6th Eurasia Conference on Biomedical Engineering, Healthcare and Sustainability (ECBIOS), 2025, Tainan(Đài Loan)", "index": "IEEE", "if": null, "tags": ["Optics", "Sensing", "Laser"]},
+  {"year": 2025, "kind": "intl-journal", "citation": "Thai Bao Dang, Lam Truong Nguyen, Triet Hung Ho, Anh Son Tran, Trung Nghia Tran, Tuan Ngoc Anh Vo, Characterization of Surface Roughness of PMMA Mold by Micro-milling Technology for Manufacturing PDMS-Based Microfluidic Chips, IFMBE Proceedings / BME 2024: 10th International Conference on the Development of Biomedical, 122, 831-842, 2025", "index": "Scopus: Conference series", "if": 0.17, "tags": ["Sensing"]},
+  {"year": 2025, "kind": "intl-conf", "citation": "Thai Hien Nguyen; Hoai Thuong Nguyen Thi; Thanh Hien Nguyen; Trung Nghia Tran, Analyzing Load-Bearing Capacity Of Spinal Orthosis Brace in Treatment of Adolescent Idiopathic Scoliosis with 3D Printed Plastic Materials, 2024 IEEE 6th Eurasia Conference on Biomedical Engineering, Healthcare and Sustainability (ECBIOS), 2025, Tainan(Đài Loan)", "index": "IEEE", "if": null, "tags": ["Laser"]},
+  {"year": 2025, "kind": "intl-conf", "citation": "Thai Hien Nguyen; Truc Linh Nguyen Thi; Thanh Hien Nguyen; Trung Nghia Tran, Analyzing Load-Bearing Capacity of Ankle Foot Orthosis Using Mesh Structure for Post-Stroke Functional Rehabilitation Treatment, 2024 IEEE 6th Eurasia Conference on Biomedical Engineering, Healthcare and Sustainability (ECBIOS), 2025, Tainan(Đài Loan)", "index": "IEEE", "if": null, "tags": ["Laser"]},
+  {"year": 2025, "kind": "intl-journal", "citation": "Thien-Luan Phan, Minh-Khue Ha, Ha Anh T. Nguyen, Ngoc Luan Tran, Peng-Ta Liu, Dao Nguyen Phuong Linh, Hai Dang Nguyen Tran, Hoai Bao Pham, Trung Nghia Tran, Nguyen Van Hieu & Congo Tak Shing Ching, Portable and Affordable Balance Assessment System for Fall Management, IFMBE Proceedings / BME 2024: 10th International Conference on the Development of Biomedical, 122, 174–182, 2025", "index": "Scopus: Conference series", "if": 0.17, "tags": []},
+  {"year": 2025, "kind": "intl-journal", "citation": "Thien-Luan Phan, Nguyen Van Hieu, Peng-Ta Liu, Minh-Khue Ha, Ha Anh T. Nguyen, Ngoc Luan Tran, Hai Dang Nguyen Tran, Hsing-Ju Wu, Pei-Yi Chu, Trung Nghia Tran & Congo Tak Shing Ching , Paraquat and Glyphosate Residues in Tea Samples Detection Using Spectrometer, IFMBE Proceedings / Emerging Science and Technology for Human Well-Being. iHumEnTech 2024, 128, 487-494, 2025", "index": "Scopus: Conference series", "if": 0.17, "tags": ["Sensing"]},
+  {"year": 2025, "kind": "intl-journal", "citation": "Thien-Luan Phan, Peng-Ta Liu, Nguyen Van Hieu, Ha Anh T. Nguyen, Ngoc Luan Tran, Duc Huy Nguyen, Ting-Yi Shen, Quy Ha Luu, Daniel H. K. Chow, Henry J. H. Chen, Chih-Lung Lin, Pei-Yi Chu, Pai-Yi Chiu, Cheng-Chung Chang, Congo Tak Shing Ching, Trung Nghia Tran, Design and Development of a Button-Style Transcutaneous Vagus Nerve Stimulation Device with Integrated PPG for HRV Monitoring, IEEJ Transactions On Electrical And Electronic Engineering, , tee.70119, 2025", "index": "Scopus: Journal", "if": 1.1, "tags": []},
+  {"year": 2025, "kind": "intl-journal", "citation": "Tien Chuong Tran Nguyen, Tat Binh Dong, Duc Khang Nguyen, Gia Khang Ly, Viet Thai Le Viet, Dang Khoa Trinh Vo, Hai Anh Nguyen Thi, Tan Loc Huynh, Huy Bao Bui Minh, Minh Quan Cao Dinh, Quoc Tuan Nguyen Diep, Anh Tu Tran & Trung Nghia Tran, Developing a Mobile Vital Sign Monitoring System with Deep Learning Algorithms, IFMBE Proceedings / BME 2024: 10th International Conference on the Development of Biomedical, 122, 88–102, 2025", "index": "Scopus: Conference series", "if": 0.17, "tags": ["AI"]},
+  {"year": 2025, "kind": "intl-journal", "citation": "To Ni Phan Van, Hoang Nhut Huynh, Ngoc An Dang Nguyen, Trung Nghia Tran, Koichi Shimizu, A large open access dataset of transillumination imaging toward the realization of optical computed tomography, Springer Nature Scientific Data, 12, 388 (2025), 2025", "index": "Web of Science: SCIE", "if": 5.8, "tags": ["Optics"]},
+  {"year": 2025, "kind": "intl-journal", "citation": "Trung Thach Nguyen, Dang Khoa Trinh Vo, Hai Anh Nguyen Thi, Phuong Vy Vo, Anh Tuan Vo Ngoc & Trung Nghia Tran, Quantitative Evaluation of the Depth of Microfluidic Channel Using Optical Microscopy, IFMBE Proceedings / BME 2024: 10th International Conference on the Development of Biomedical, 122, 744–752, 2025", "index": "Scopus: Conference series", "if": 0.17, "tags": ["Optics", "Sensing"]},
+  {"year": 2025, "kind": "intl-journal", "citation": "Tuan Ngoc Anh Vo, Anh Son Tran, Trung-Nghia Tran, A Simple And Low-Cost Method For Fabrication Of Non-Planar PDMS Microfluidic Channel, International Journal of Automation and Smart Technology, Vol 15 No 1, 12, 2025", "index": "Scopus: Journal", "if": null, "tags": ["Sensing"]},
+  {"year": 2024, "kind": "intl-journal", "citation": "Anh Hao Huynh Vo, Viet Cuong Tran, Trung Tin Tran, Thien Trang Nguyen, Anh Duong Nguyen, My Hoa Huynh Tran and Trung Nghia Tran, P-EcStat: A Versatile Design of Photoelectrochemical and Electrochemical Sensing System with Smartphone Interface via Bluetooth Low Energy, Applied Sciences, 14 (13), 5420, 2024", "index": "Web of Science: SCIE", "if": 2.5, "tags": ["Sensing"]},
+  {"year": 2024, "kind": "intl-journal", "citation": "Aquib Raza; Thien-Luan Phan; Hung-Chung Li; Nguyen Van Hieu; Tran Trung Nghia; Congo Tak Shing Ching, A Comparative Study of Machine Learning Classifiers for Enhancing Knee Osteoarthritis Diagnosis, Information, 15(4), 183, 2024", "index": "Web of Science: ESCI", "if": 3.1, "tags": ["AI"]},
+  {"year": 2024, "kind": "intl-journal", "citation": "Hoang Nhut Huynh, Phuong Anh Bui, Phuong Anh Dam, Anh Tu Tran, Trung Nghia Tran, Scattering suppression of transillumination images using deep learning for 3D reconstruction of light absorbing structures in turbid medium, Proc. of SPIE BiOS, 2024, San Francisco, California, United States, 12857, 128570L, 2024", "index": "Scopus: Conference series", "if": 0.17, "tags": ["AI", "Optics"]},
+  {"year": 2024, "kind": "intl-journal", "citation": "Hoang Nhut Huynh, Quoc Tuan Nguyen Diep, Minh Quan Cao Dinh, Anh Tu Tran, Nguyen Chau Dang, Thien Luan Phan, Trung Nghia Tran and Congo Tak Shing Ching , Machine learning-enhanced gesture recognition through impedance signal analysis, Journal of Electrical Bioimpedance, 15 (1), 63-74, 2024", "index": "Scopus: Journal", "if": 0.31, "tags": ["EIT", "AI"]},
+  {"year": 2024, "kind": "intl-journal", "citation": "Hoang Nhut Huynh; Quoc Tuan Nguyen Diep; Anh Tu Tran; Congo Tak Shing Ching; Trung Nghia Tran, An Approximate Point-Spread Function for Electrical Impedance Tomography Imaging, IEEE Access, 12, 128246 - 128254, 2024", "index": "Web of Science: SCIE", "if": 3.4, "tags": ["EIT", "Optics"]},
+  {"year": 2024, "kind": "intl-journal", "citation": "Ngoc An Dang Nguyen, Hoang Nhut Huynh, Trung Nghia Tran and Koichi Shimizu, Reconstructing 3D De-blurred Structures from Limited Angles of View through Turbid Media Using Deep Learning, Applied Sciences, 14 (5), 1689, 2024", "index": "Web of Science: SCIE", "if": 2.7, "tags": ["AI", "Optics"]},
+  {"year": 2024, "kind": "intl-journal", "citation": "Phuong Anh Dam, Hoang Nhut Huynh, Tan Loc Huynh, Kien Vinh Vuong, Ngoc An Dang Nguyen, Anh Tu Tran, and Trung Nghia Tran, 3D Reconstruction of Veins Using NIR by Efficientnet Model, JSAP-Optica Joint Symposia 2024, 2024, 17a_A31_1, 2024", "index": "Scopus: Conference series", "if": null, "tags": ["AI", "Optics"]},
+  {"year": 2024, "kind": "intl-journal", "citation": "Quoc Tuan Nguyen Diep, Hoang Nhut Huynh, Minh Quan Cao Dinh, Thanh Ven Huynh, Anh Tu Tran *, Trung Nghia Tran *, Frequency-Dependent Contrast Enhancement for Conductive and Non-Conductive Materials in Electrical Impedance Tomography, Applied Sciences, 14(5), 2141, 2024", "index": "Web of Science: SCIE", "if": 2.7, "tags": ["EIT"]},
+  {"year": 2024, "kind": "intl-journal", "citation": "Quoc Tuan Nguyen Diep; Hoang Nhut Huynh; Thanh Ven Huynh; Minh Quan Cao Dinh; Thien Luan Phan; Nguyen Chau Dang; Tich Thien Truong; Congo Tak Shing Ching; Anh Tu Tran; Trung Nghia Tran, Wave-Weighted Modulation in Electrical Impedance Tomography, IEEE Access, 12, 161018 - 161037, 2024", "index": "Web of Science: SCIE", "if": 3.4, "tags": ["EIT"]},
+  {"year": 2024, "kind": "intl-conf", "citation": "Thai Bao Dang, Lam Truong Nguyen, Triet Hung Ho, Anh Son Tran, Trung Nghia Tran and Tuan Ngoc Anh Vo, Characterization of Surface Roughness of PMMA Mold by Micro-milling Technology for Manufacturing PDMS-based Microfluidic Chips, The 10th International Conference in Vietnam on the Development of Biomedical Engineering (BME10), 2024, Phan Thiết, Bình Thuận(Việt Nam)", "index": "", "if": null, "tags": ["Sensing"]},
+  {"year": 2024, "kind": "intl-conf", "citation": "Trung Thach Nguyen, Dang Khoa Trinh Vo, Hai Anh Nguyen Thi, Phương Vy Vo, Anh Tuan Vo Ngoc and Trung Nghia Tran, Quantitative Evaluation of the Depth of Microfluidic Channel Using Optical Microscopy, The 10th International Conference in Vietnam on the Development of Biomedical Engineering (BME10), 2024, Phan Thiết, Bình Thuận(Việt Nam)", "index": "", "if": null, "tags": ["Optics", "Sensing"]},
+  {"year": 2024, "kind": "intl-journal", "citation": "Trung Tin Tran, Anh Hao Huynh Vo, Thien Trang Nguyen, Anh Duong Nguyen, My Hoa Huynh Tran, Viet Cuong Tran and Trung Nghia Tran, pH-Dependent Morphology of Copper (II) Oxide in Hydrothermal Process and Their Photoelectrochemical Application for Non-Enzymatic Glucose Biosensor, Applied Sciences, 14 (13), 5688, 2024", "index": "Web of Science: SCIE", "if": 2.5, "tags": ["Sensing"]},
+  {"year": 2024, "kind": "intl-conf", "citation": "Tuan Ngoc Anh Vo; Pin-Chuan Chen; Pai-Shan Chen; Y.C. Jair; Y.H. Wu; Trung-Nghia Tran, Developing a Vacuum-Actuated Peristaltic Micropump (VPM) with Inclined Wall Design to Achieve Low Hemolysis Blood Plasma Extraction, 2024 IEEE 37th International Conference on Micro Electro Mechanical Systems (MEMS), 2024, Austin, Texas()", "index": "IEEE", "if": null, "tags": ["Sensing"]},
+  {"year": 2024, "kind": "intl-journal", "citation": "Viet Cuong Tran, Anh Hao Huynh Vo, The Duy Nguyen, Duc Anh Dinh, Trung Tin Tran, Trung Nghia Tran, Solution process of graphene-induced ohmic contact between the metal and AlGaN/GaN for HEMTs application, Vietnam Journal of Science and Technology, 61 (4), , 2024", "index": "Scopus: Journal", "if": 0.14, "tags": []},
+  {"year": 2023, "kind": "intl-conf", "citation": "Anh Thu Pham Nguyen; Trung Tin Le; Ngoc Yen Bui Tran; Hoang Nhut Huynh; Anh Hao Huynh Vo; Trung Nghia Tran, Investigation Transillumination Mode at 660 and 780 nm for Non-Invasive Blood Glucose Monitoring Device, 2023 IEEE 5th Eurasia Conference on Biomedical Engineering, Healthcare and Sustainability (ECBIOS), 2023, Tainan(Đài Loan)", "index": "IEEE", "if": null, "tags": ["Optics", "Sensing"]},
+  {"year": 2023, "kind": "intl-journal", "citation": "Anh Xuan Nguyen, Minh Chau Ta Ngoc, Huu Tai Duong, My Ngoc Nguyen Thi, Quy Tan Ha, Tran Hong Duyen Trinh and Trung Nghia Tran, Using VIS – NIR imaging for non-intrusive Musa Acuminata banana color changes assessment over a maturity period, EPiC Series in Engineering, 5, 81-90, 2023", "index": "Tạp chí quốc tế khác", "if": null, "tags": ["Optics", "Sensing"]},
+  {"year": 2023, "kind": "intl-journal", "citation": "Hoang Nhut Huynh, Anh Tu Tran, Hong Duyen Trinh Tran, and Trung Nghia Tran, Brain Cell Segmentation from the Livecell Dataset Using Deep Learning, IFMBE Proceedings / BME 2022: 9th International Conference on the Development of Biomedical Engineering in Vietnam, IFMBE Proceedings, 494-505, 2023", "index": "Scopus: Conference series", "if": 0.17, "tags": ["AI"]},
+  {"year": 2023, "kind": "intl-journal", "citation": "Hoang Nhut Huynh, Anh Tu Tran, Trung Nghia Tran, Region-of-Interest Optimization for Deep-Learning-Based Breast Cancer Detection in Mammograms, Applied Sciences, 13(12), 6894, 2023", "index": "Web of Science: SCIE", "if": 2.838, "tags": ["AI"]},
+  {"year": 2023, "kind": "intl-journal", "citation": "Hoang Nhut Huynh, Ngoc An Dang Nguyen, Anh Tu Tran, Van Chinh Nguyen and Trung Nghia Tran , Classification of Breast Cancer Using Radiological Society of North America Data by EfficientNet, Engineering Proceedings, 55(1), 6, 2023", "index": "Scopus: Journal", "if": 0.22, "tags": ["AI"]},
+  {"year": 2023, "kind": "intl-conf", "citation": "Hong Duyen Trinh Tran, Nhu Hao Le, Nguyen De Tran, Truc Lam Ngo Thi, Phuong Linh Thai Ha, Khanh Nhi Huynh Thi, Anh Tu Tran, Trung Nghia Tran, Ngoc An Dang Nguyen, The Investigation Of Low-Level Laser Effects On Piper Sarmentosum, Advances in Optics Photonics Spectroscopy & Applications XII, 2023, (Việt Nam)", "index": "", "if": null, "tags": ["Optics", "Laser"]},
+  {"year": 2023, "kind": "intl-journal", "citation": "Hong Nhung Vo Thi, Ngoc An Dang Nguyen, Nhat Nam Nguyen and Trung Nghia Tran, Optimizing The Maintenance Process In The Management Of Medical Equipment At The Hospital By Using Quality Function Deployment, EPiC Series in Engineering, 5, 152-158, 2023", "index": "Tạp chí quốc tế khác", "if": null, "tags": []},
+  {"year": 2023, "kind": "intl-conf", "citation": "Huu Tai Duong; Anh Tu Tran; Hong Duyen Trinh Tran; Trung Nghia Tran, Investigation of Status of Bananas During Ripening With Wavelengths In 405–940 nm, 2023 IEEE 5th Eurasia Conference on Biomedical Engineering, Healthcare and Sustainability (ECBIOS), 2023, Tainan(Đài Loan)", "index": "IEEE", "if": null, "tags": ["Sensing"]},
+  {"year": 2023, "kind": "intl-journal", "citation": "Minh Chau Ta Ngoc, Anh Xuan Nguyen, Huu Tai Duong, My Ngoc Nguyen Thi, Quy Tan Ha, Nhat Nam Nguyen and Trung Nghia Tran, Designing Multispectral Camera Model using VIS-NIR for non-intrusive food quality assessment, EPiC Series in Engineering, 5, 126-134, 2023", "index": "Tạp chí quốc tế khác", "if": null, "tags": ["Optics", "Sensing"]},
+  {"year": 2023, "kind": "intl-journal", "citation": "Minh Quan Cao Dinh, Quoc Tuan Nguyen Diep, Hoang Nhut Huynh, Phuong Nam Duong Nguyen, Nhat Nam Nguyen, Thai Hong Truong, My Duyen Nguyen, Anh Tu Tran and Trung Nghia Tran, Application and investigation on reconstructed cross-sectional images by a electrical impedance tomography prototype in simulate biological tissue with ground pork, EPiC Series in Engineering, 5, 8-15, 2023", "index": "Tạp chí quốc tế khác", "if": null, "tags": ["EIT"]},
+  {"year": 2023, "kind": "intl-conf", "citation": "Minh Thanh Do; Hoang Nhut Huynh; Trung Nghia Tran; Thuy Linh Hoang, Prediction of Retina Damage in Optical Coherence Tomography Image Using Xception Architecture Model, 2023 IEEE 5th Eurasia Conference on Biomedical Engineering, Healthcare and Sustainability (ECBIOS), 2023, Tainan(Đài Loan)", "index": "IEEE", "if": null, "tags": ["AI", "Optics"]},
+  {"year": 2023, "kind": "intl-journal", "citation": "Ngoc An Dang Nguyen, Hoang Nhut Huynh and Trung Nghia Tran, Improvement of the Performance of Scattering Suppression and Absorbing Structure Depth Estimation on Transillumination Image by Deep Learning, Applied Sciences, 13 (18), 10047, 2023", "index": "Web of Science: SCIE", "if": 2.838, "tags": ["AI", "Optics"]},
+  {"year": 2023, "kind": "intl-journal", "citation": "Ngoc An Dang Nguyen, Thu An Ngo Thi, Minh Khoi Nguyen, Quy Tan Ha and Trung Nghia Tran, Simulating light propagation in a reconstructed model from breast DICOM MRI images for developing optical-based diagnosis modality, IFMBE Proceedings / BME 2022: 9th International Conference on the Development of Biomedical Engineering in Vietnam, IFMBE Proceedings, 1018-1027, 2023", "index": "Scopus: Conference series", "if": 0.17, "tags": ["Optics"]},
+  {"year": 2023, "kind": "intl-journal", "citation": "Ngoc Minh Tam Nguyen, My Ngoc Nguyen Thi, Quang Le, Hieu Huy Lam, Thuy Linh Hoang and Trung Nghia Tran, Analyzing the spread of the COVID-19 pandemic using the SIR model, EPiC Series in Engineering, 5, 91-98, 2023", "index": "Tạp chí quốc tế khác", "if": null, "tags": []},
+  {"year": 2023, "kind": "intl-journal", "citation": "Phuong Anh Dam, Hoang Nhut Huynh, Quang Truong Cao Le, Van Sang Nguyen, Anh Tu Tran and Trung Nghia Tran, Simulation of Low-Level Laser Light Transmission from The Skin Surface to The Tibia Using The Monte Carlo Method, EPiC Series in Engineering, 5, 16-22, 2023", "index": "Tạp chí quốc tế khác", "if": null, "tags": ["Optics", "Laser"]},
+  {"year": 2023, "kind": "intl-journal", "citation": "Quoc Dat Nguyen, Hoang Nhut Huynh, Tan Thi Pham and Trung Nghia Tran, Application of blue light led in inactivation of pathogenic fungi on tomato fruit during natural storage, EPiC Series in Engineering, 5, 99-103, 2023", "index": "Tạp chí quốc tế khác", "if": null, "tags": ["Sensing"]},
+  {"year": 2023, "kind": "intl-journal", "citation": "Quoc Tuan Nguyen Diep, Hoang Nam Nguyen, Tich Thien Truong and Trung Nghia Tran, Modeling bio-impedance measurement in a reconstructed model from MRI images for developing electrical impedance tomography application, IFMBE Proceedings / BME 2022: 9th International Conference on the Development of Biomedical, IFMBE Proceedings, 1008-1017, 2023", "index": "Scopus: Conference series", "if": 0.17, "tags": ["EIT"]},
+  {"year": 2023, "kind": "dom-journal", "citation": "Quy Tan Ha, Ngoc An Dang Nguyen ,Trung Nghia Tran , Modeling light propagation in a reconstructed breast model using the Monte Carlo method, VNUHCM JOURNAL OF ENGINEERING AND TECHNOLOGY, 5 (SI2), 44-52, 2023", "index": "", "if": null, "tags": ["Optics"]},
+  {"year": 2023, "kind": "intl-journal", "citation": "Quy Tan Ha, Thao Nguyen Dang Thi, My Ngoc Nguyen Thi, Anh Xuan Nguyen, Minh Chau Ta Ngoc, Huu Tai Duong, and Trung Nghia Tran, Optimizing Near-Infrared Wavelength for Fruit Quality Optical-Based Assessment Using Monte Carlo Simulation, IFMBE Proceedings / BME 2022: 9th International Conference on the Development of Biomedical Engineering in Vietnam, IFMBE Proceedings, 997-1007, 2023", "index": "Scopus: Conference series", "if": 0.17, "tags": ["Optics", "Sensing"]},
+  {"year": 2023, "kind": "intl-journal", "citation": "Quy Tan Ha,Thao Nguyen Dang Thi, Ngoc Tuyet Le Nguyen, Hoang Nhut Huynh, Anh Tu Tran, Hong Duyen Trinh Tran and Trung Nghia Tran, Near-Infrared Wavelength Selection and Optimizing Detector Location for Apple Quality Assessment Using Molecular Optical Simulation Environment (MOSE) Software, Engineering Proceedings, 55(1), 29, 2023", "index": "Scopus: Conference series", "if": 0.22, "tags": ["Optics", "Sensing"]},
+  {"year": 2023, "kind": "intl-journal", "citation": "Thai Hien Nguyen, Nhat Tien Nguyen, Duy Anh Ly and Trung Nghia Tran, Procedure of Forming Power Law Functionally Graded Material (FGM) Plate Using ANSYS, Engineering Proceedings, 55(1), 70, 2023", "index": "Scopus: Conference series", "if": 0.22, "tags": []},
+  {"year": 2023, "kind": "intl-journal", "citation": "Thanh-Long Le, Tran Trung Nghia, Hong Duc Thong, Mai Hoang Kim Son, Numerical Study of Aerodynamic Performance and Flow Characteristics of a Centrifugal Blower, International Journal of Intelligent Unmanned Systems, 11(3), 396-406, 2023", "index": "Web of Science: ESCI", "if": 1.548, "tags": []},
+  {"year": 2023, "kind": "intl-conf", "citation": "Thi Phuong Quyen Nguyen, Trung Nghia Tran, Hoang Ton Nu Huong Giang and Thanh Tung Nguyen , Timeseries Anomaly Detection Using SAX and Matrix Profiles Based Longest Common Subsequence, Lecture Notes in Computer Science book series (LNCS, volume 14074) / International Conference on Computational Science (ICCS 2023) Core A, 2023, Prague(Séc)", "index": "", "if": null, "tags": ["AI"]},
+  {"year": 2023, "kind": "intl-journal", "citation": "Thi Tien Pham, Anh Tu Tran and Trung Nghia Tran, Simulation of low-level laser light propagation through the skin on the human back using the Monte Carlo method, EPiC Series in Engineering, 5, 120-125, 2023", "index": "Tạp chí quốc tế khác", "if": null, "tags": ["Optics", "Laser"]},
+  {"year": 2023, "kind": "intl-journal", "citation": "Trung Tin Tran, My Ngoc Nguyen Thi, Van Phat Truong, My Nga Truong and Trung Nghia Tran, Investigation of the glucose molar absorptivity concerning sugar concentration from visible to mid-infrared (450 – 1550 nm), IFMBE Proceedings / BME 2022: 9th International Conference on the Development of Biomedical Engineering in Vietnam, IFMBE Proceedings, 676-688, 2023", "index": "Scopus: Conference series", "if": 0.17, "tags": ["Sensing"]},
+  {"year": 2023, "kind": "intl-journal", "citation": "Trung Tin Tran, Phuoc Thao Vo Du, Anh Hao Huynh Vo, and Trung Nghia Tran, Calculation of Photocatalyst Anatase TiO2 (1 0 1)/g-C3N4 (0 0 1) Properties Using Density Functional Theory, Sensors and Materials, 36, 1-9, 2023", "index": "Web of Science: SCIE", "if": 1.2, "tags": ["Sensing"]},
+  {"year": 2023, "kind": "intl-journal", "citation": "Vay Siu Lo, Nha Thanh Nguyen, Minh Ngoc Nguyen, Nghia Trung Tran, and Thien Tich Truong, Static Analysis of Curved Shell Structures by Using a Meshfree Method, Lecture Notes in Networks and Systems, 567, 473-484, 2023", "index": "Scopus: Book series", "if": 0.6, "tags": []},
+  {"year": 2022, "kind": "intl-journal", "citation": "Hoang Nhut Huynh, Minh Thanh Do, Gia Thinh Huynh, Anh Tu Tran and Trung Nghia Tran, Classification of Stages Diabetic Retinopathy Using MobileNetV2 Model, Kalpa Publications in Engineering, Vol. 4, 147-157, 2022", "index": "Tạp chí quốc tế khác", "if": null, "tags": ["AI"]},
+  {"year": 2022, "kind": "intl-journal", "citation": "Hoang Nhut Huynh, My Duyen Nguyen, Thai Hong Truong, Quoc Tuan Nguyen Diep, Anh Tu Tran and Trung Nghia Tran, Segmentation Trachea and Bronchial Branches in Chest Computed Tomography Image by Deep Learning - preliminary results -, Kalpa Publications in Engineering, Vol. 4, 109-115, 2022", "index": "Tạp chí quốc tế khác", "if": null, "tags": ["AI"]},
+  {"year": 2022, "kind": "intl-conf", "citation": "Hoang Nhut Huynh, Quy Tan Ha, Anh Tu Tran, Hong Duyen Trinh Tran, Phuong Anh Bui, Trung Nghia Tran, Brain cell segmentation and detection from the LIVECell dataset using deep learning with the EfficientDet model, 4th IEEE Eurasia Conference on Biomedical Engineering Healthcare and Sustainability 2022, 2022, ()", "index": "H. N. Huynh, Q. T. Ha, A. T. Tran, H. D. T. Tran, P. A. Bui and T. N. Tran, \"Brain Cell Segmentation and Detection from the LIVECell Dataset Using Deep Learning with the EfficientDet Model,\" 2022 IEEE 4th Eurasia Conference on Biomedical Engineering, Healthcare and Sustainability (ECBIOS), 2022, pp. 12-15, doi: 10.1109/ECBIOS54627.2022.9945050.", "if": null, "tags": ["AI"]},
+  {"year": 2022, "kind": "intl-journal", "citation": "Minh Quan Cao Dinh, Quoc Tuan Nguyen Diep, Hoang Nhut Huynh, Ngoc An Dang Nguyen, Anh Tu Tran, Van Chinh Nguyen and Trung Nghia Tran, Development a low-cost electrical impedance tomography system for non-invasively detecting abnormal in breast tissue - Phantom study-, Kalpa Publications in Engineering, Vol. 4, 1-8, 2022", "index": "Tạp chí quốc tế khác", "if": null, "tags": ["EIT"]},
+  {"year": 2022, "kind": "intl-journal", "citation": "Trịnh Trần Hồng Duyên, Trần Trung Nghĩa, Trần Anh Tú, Huỳnh Mai Thục Vy, Phạm Thị Tiền, Light Treatment for Healing Burns, Kalpa Publications in Engineering, 4, 105-108, 2022", "index": "Tạp chí quốc tế khác", "if": null, "tags": ["Laser"]},
+  {"year": 2022, "kind": "intl-conf", "citation": "Van Phat Truong, My Nga Truong, Quy Tan Ha, Anh Tu Tran, Trung Tin Tran, Trung Nghia Tran, Investigation of the glucose molar absorptivity concerning sugar concentration at the wavelengths 1300 nm and 1550 nm for developing a noninvasive blood glucose monitoring device, 4th IEEE Eurasia Conference on Biomedical Engineering Healthcare and Sustainability 2022, 2022, Tainan(Đài Loan)", "index": "V. P. Truong, M. N. Truong, Q. T. Ha, A. T. Tran, T. T. Tran and T. N. Tran, \"Investigation of the Glucose Molar Absorptivity Concerning Sugar Concentration at the Wavelengths 1300 nm and 1550 nm for Developing a Non-invasive Blood Glucose Monitoring Device,\" 2022 IEEE 4th Eurasia Conference on Biomedical Engineering, Healthcare and Sustainability (ECBIOS), 2022, pp. 254-257, doi: 10.1109/ECBIOS54627.2022.9945021.", "if": null, "tags": ["Sensing"]},
+  {"year": 2021, "kind": "intl-journal", "citation": "Hoang Nhut Huynh; Quoc Tuan Nguyen Diep; Minh Bao Pham; Anh Tu Tran; Trung Nghia Tran, Analysis and detection of COVID-19 cases on chest X-ray images using a novel architecture self-development deep-learning, 2021 IEEE International Biomedical Instrumentation and Technology Conference (IBITeC), 978-1-6654-4179-7, 59 - 64, 2021", "index": "Scopus: Conference series", "if": null, "tags": ["AI"]},
+  {"year": 2021, "kind": "dom-conf", "citation": "Khanh Pham Minh, Nghia Trung Tran and Thien Tich Truong, DEVELOPMENT A PROTOTYPE OF MOBILE LAMINAR AIR FLOW INSTRUMENT, Hội nghị Khoa học Toàn quốc Cơ học vật rắn lần thứ XV, 2021, Thành phố Thái Nguyên(Việt Nam)", "index": "", "if": null, "tags": []},
+  {"year": 2021, "kind": "intl-journal", "citation": "Thai Hien Nguyen, Ngoc An Dang Nguyen, Quoc Khai Le, Anh Tu Tran, Thanh Nha Nguyen, Trung Nghia Tran and Tich Thien Truong, The effectiveness validation of novel UVC air disinfection device in a hospital room using computational fluid dynamic (CFD) simulation, IFMBE Proceedings , volume 85, BME 2020: 8th International Conference on the Development of Biomedical Engineering in Vietnam, 859-867, 2021", "index": "Scopus: Conference series", "if": null, "tags": []},
+  {"year": 2021, "kind": "dom-journal", "citation": "Thanh-Long Le, Thuy Hang Vuong, Trung Nghia Tran, A computational fluid dynamics study on the design optimization of an autonomous underwater vehicle, Tạp chí Phát triển Khoa học và Công nghệ - Engineering and Technology, 24 (2), 1962-1966, 2021", "index": "", "if": null, "tags": []},
+  {"year": 2021, "kind": "dom-journal", "citation": "Thanh-Long Le, Trung Nghia Tran, Hoang Kim Son Mai, Thai Son Tran, Development of a Laminar Air Flow System for Preventing Surgical Equipment Table Infections, Tạp chí Phát triển Khoa học và Công nghệ - Engineering and Technology, 4(SI2), SI1-SI11, 2021", "index": "", "if": null, "tags": []},
+  {"year": 2021, "kind": "intl-journal", "citation": "To Ni Phan Van, Trung Nghia Tran, Hiroshi Inujima, and Koichi Shimizu, Three-dimensional imaging through turbid media using deep learning – NIR transillumination imaging of animal bodies –, Biomedical Optics Express, Vol. 12, Issue 5, 2873 - 2887, 2021", "index": "Web of Science: SCIE", "if": 3.921, "tags": ["AI", "Optics"]},
+  {"year": 2020, "kind": "dom-conf", "citation": "Ngoc An Dang Nguyen, Minh Quang Nguyen, To Ni Phan Van, Hoang Nhut Huynh, Anh Tu Tran, Phuong Anh Bui, Trung An Dang Nguyen, Van Chinh Nguyen, Koichi Shimizu, and Trung Nghia Tran, 3D reconstruction of absorbing structure in biological tissue from single 2D near infrared transillumination image - blood vessel phantom study, Proceedings Advances in Applied and Engineering Physics - CAEP VI, 2020, Thái Nguyên()", "index": "", "if": null, "tags": ["Optics"]},
+  {"year": 2020, "kind": "intl-journal", "citation": "Ngoc An Dang Nguyen, Phuong Anh Bui, Anh Tu Tran, Trung An Dang Nguyen, Van Chinh Nguyen, Koichi Shimizu and Trung Nghia Tran, Development of three-dimensional physiological function imaging of biological body by transillumination imaging using near infrared light - preliminary research –, Kalpa Publication in Engineering, Vol. 3, 11-18, 2020", "index": "Tạp chí quốc tế khác", "if": null, "tags": ["Optics"]},
+  {"year": 2020, "kind": "dom-journal", "citation": "Ngoc An Dang Nguyen, To Ni Phan Van, Kohei Yamamoto, Minh Quang Nguyen, Anh Tu Tran, Takeshi Namita, Koichi Shimizu, Trung Nghia Tran, Depth estimation of the absorbing structure in a slab turbid medium using point spread function, Sci. Tech. Dev. J - Engineering and Technology, 3 (SI3), SI10 - SI21, 2020", "index": "", "if": null, "tags": ["Optics"]},
+  {"year": 2020, "kind": "intl-journal", "citation": "Ngoc An Dang Nguyen, To Ni Phan Van, Ngoc Anh Tuan Vo, Van Phu Le, Anh Tu Tran, Koichi Shimizu and Trung Nghia Tran, Preliminary development of computed tomography (CT) scanner using transillumination imaging, Kalpa Publication in Engineering, Vol. 3, 133 - 138, 2020", "index": "Tạp chí quốc tế khác", "if": null, "tags": ["Optics"]},
+  {"year": 2020, "kind": "intl-journal", "citation": "Ngoc An Dang Nguyen, Tu Tran Anh, Trung Nghia Tran, Thai Tran Minh, Phu Le Van, Research on the production of optical needles used in intra-venous laser, International symposium on Applied science 2019, Vol 3, 109-117, 2020", "index": "Tạp chí quốc tế khác", "if": null, "tags": ["Optics", "Laser"]},
+  {"year": 2020, "kind": "intl-journal", "citation": "Tran Anh Tu, Trinh Tran Hong Duyen and Tran Trung Nghia, SIMULATION OF THE INTERACTION OF PROSTATE ENLARGEMENT TO THE URETHRA AND THE NECK OF URETHRA BLADDER BY FINITE ELEMENT METHOD, International Journal of Recent Advances in Multidisciplinary Research, Vol. 07, Issue 06, 5855-5860, 2020", "index": "Tạp chí quốc tế khác", "if": null, "tags": []},
+  {"year": 2019, "kind": "intl-conf", "citation": "Phan Van To Ni, Tran Trung Nghia and Koichi Shimizu, Three dimensional transillumination imaging of human body using near-infrared light －Attempt for application of deep learning －, 13th International collaboration Symposium on Information, Production and Systems (ISIPS 2019), 2019, Kitakyushu()", "index": "", "if": null, "tags": ["AI", "Optics"]},
+  {"year": 2019, "kind": "intl-conf", "citation": "Tich Thien TRUONG, Trung Nghia TRAN, Thanh Nha NGUYEN, Finite Element Analysis and Mechanical Tests for Pedicle Screws, The International Symposium on Engineering and Technology 2019 (ISET 2019), 2019, Taichung()", "index": "", "if": null, "tags": []},
+  {"year": 2019, "kind": "intl-conf", "citation": "To Ni Phan Van, Trung Nghia Tran, Ngoc Anh Tuan Vo and Koichi Shimizu, , Three Dimensional Transillumination Imaging Of Human Body Using Near-Infrared Light - Preliminary Study Using Deep Learning -, SEATUC 2019, 2019, Hà Nội()", "index": "", "if": null, "tags": ["AI", "Optics"]},
+  {"year": 2018, "kind": "intl-conf", "citation": "To Ni Phan Van, Trung Nghia Tran and Koichi Shimizu, Three dimensional transillumination imaging of human body using near-infrared light － Proposal of new application of deep learning －, 12th International collaboration Symposium on Information, Production and Systems (ISIPS 2018), 2018, Kitakyushu()", "index": "", "if": null, "tags": ["AI", "Optics"]},
+  {"year": 2017, "kind": "intl-conf", "citation": "Ngoc An Dang Nguyen, Tran Anh Tu, To Ni Phan Van, Trung Nghia Tran and Thai Tran Minh, Application of optical needle in low-level intravenous laser therapy in Vietnam, 11th International collaboration Symposium on Information, Production and Systems (ISIPS 2017), 2017, Kitakyushu()", "index": "", "if": null, "tags": ["Optics", "Laser"]},
+  {"year": 2017, "kind": "intl-conf", "citation": "To Ni Phan Van, Anh Tu Tran, Trung Nghia Tran and Koichi Shimizu, NIR transillumination imaging of veins using low-cost camera and scattering suppression: part 2 - Application to finger vein imaging -, 11th International collaboration Symposium on Information, Production and Systems (ISIPS 2017), 2017, Kitakyushu()", "index": "", "if": null, "tags": ["Optics"]},
+  {"year": 2017, "kind": "dom-conf", "citation": "Tran Trung Nghia, Phan Van To Ni, Koichi Shimizu, NIR transillumination imaging of veins using low-cost camera and scattering suppression, Hội nghị Khoa học Công nghệ Trẻ Bách Khoa, 2017, Hồ Chí Minh()", "index": "", "if": null, "tags": ["Optics"]},
+  {"year": 2017, "kind": "dom-journal", "citation": "Tran Trung Nghia, Phan Van To Ni, Tran Anh Tu, Kohei Yamamoto, Takeshi Namita, Koichi Shimizu, NIR transillumination imaging of veins using low-cost camera and scattering suppression - validation of practicality of developed system, Tạp chí Phát triển Khoa học và Công nghệ, Vol. 20 - K3/2017, 67-73, 2017", "index": "", "if": null, "tags": ["Optics"]},
+  {"year": 2017, "kind": "dom-conf", "citation": "Trịnh Trần Hồng Duyên, Trần Minh Thái, Trần Thị Ngọc Dung, Đậu Thị Ngọc Cảnh, Lâm Thanh Sơn, Nguyễn Thanh Tâm, Nguyễn Quang Trung, Trần Trung Nghĩa, Phan Văn Tô Ni, Điều trị thoái hóa khớp gối bằng laser bán dẫn công suất thấp, Proceedings Advances in Applied and Engineering Physics V, 2017, Dalat()", "index": "", "if": null, "tags": ["Laser"]},
+  {"year": 2016, "kind": "intl-conf", "citation": "Phan Van To Ni, Tran Trung Nghia, Koichi Shimizu, NIR transillumination imaging of veins using low-cost camera and scattering suppression, 10th International collaboration Symposium on Information, Production and Systems (ISIPS 2016), 2016, Kitakyushu()", "index": "", "if": null, "tags": ["Optics"]},
+  {"year": 2016, "kind": "intl-conf", "citation": "Trung Nghia Tran, Takeshi Namita, Yuji Kato and Koichi Shimizu, Realization of 3D image reconstruction from transillumination images of animal body, 10th International collaboration Symposium on Information, Production and Systems (ISIPS 2016), 2016, Kitakyushu()", "index": "", "if": null, "tags": ["Optics"]},
+  {"year": 2015, "kind": "dom-conf", "citation": "T.M. Thái, T.T. Nghĩa, N.T.H. Hạnh, N.T.T. Hoa, N.T.H. Linh, T.T.H. Duyên, Ứng dụng Laser bán dẫn công suất thấp trong điều trị đau thần kinh tọa, Hội nghị Khoa học Công nghệ lần thứ XIV - ĐH Bách Khoa, 2015, Hồ Chí Minh()", "index": "", "if": null, "tags": ["Laser"]},
+  {"year": 2015, "kind": "dom-conf", "citation": "T.M.Thái,T.T.N.Dung,N.D.Hùng,N.D.Quang,N.M.Châu,T.A.Tú,T.T.Nghĩa,T.T.H.Duyên,T.T.Hậu,P.V.T.Ni, Phương pháp điều trị cắt cơn nghiện ma túy bằng laser bán dẫn công suất thấp, Hội nghị Khoa học Công nghệ lần thứ XIV - ĐH Bách Khoa, 2015, Hồ Chí Minh()", "index": "", "if": null, "tags": ["Laser"]},
+  {"year": 2015, "kind": "dom-conf", "citation": "TM.Thái,TTN. Dung, NTT. Hoa, CV. Bé, ND. Hùng, ND. Quang, NM. Châu, TA. Tú, TT. Nghĩa, TTH. Duyên,.., Phương pháp điều trị cai trị cai nghiện ma túy bằng laser bán dẫn công suất thấp, Hội nghị Khoa học Công nghệ lần thứ XIV - ĐH Bách Khoa, 2015, Hồ Chí Minh()", "index": "", "if": null, "tags": ["Laser"]},
+  {"year": 2015, "kind": "intl-conf", "citation": "Trinh Tran Hong Duyen, Tran Minh Thai, Ngo Thi Thien Hoa, Nguyen Thi Hong Hanh, Dinh Thi Hong Hanh, Nguyen Thi Huong Linh, Tran Trung Nghia, Nguyen Thi Tam, Nguyen Quang Trung, Lam Thanh Son, Nguyen Duong Hung, Treatment for sciatica and degenerative knee: application of low power semiconductor laser, The 4th Academic Conf. on Natural Science for Young Scientists, Master and PhD Students from ASEAN Countries, 2015, Bangkok()", "index": "", "if": null, "tags": ["Laser"]},
+  {"year": 2015, "kind": "dom-conf", "citation": "Trần Minh Thái, Cẩn Văn Bé, Trần Trung Nghĩa, Hoạt hóa hệ miễn dịch người bệnh bằng laser bán dẫn công suất thấp là phương thức hỗ trợ đắc lực trong điều trị lâm sàng, Hội nghị Khoa học Công nghệ lần thứ XIV - ĐH Bách Khoa, 2015, Hồ Chí Minh()", "index": "", "if": null, "tags": ["Laser"]},
+  {"year": 2015, "kind": "dom-conf", "citation": "Trần Minh Thái, Trần Thị Ngọc Dung, Trần Đình Hợp, Nguyễn Đình Quang, Ngô Thị Thiên Hoa, Trần Anh Tú, Trần Trung Nghĩa, Trịnh Trần Hồng Duyên, Trần Thiên Hậu, Phan Văn Tô Ni, Phương pháp điều trị cắt cơn nghiện ma túy bằng laser bán dẫn công suất thấp, Proceedings Advances in Applied and Engineering Physics IV, 2015, Hanoi()", "index": "", "if": null, "tags": ["Laser"]},
+  {"year": 2014, "kind": "intl-journal", "citation": "Kohei Yamamoto, Nghia Tran Trung, Takeshi Namita, Yuji Kato, Koichi Shimizu, Depth estimation of absorbing object in turbid medium using two wavelengths - For high resolution in transillumination imaging of biological body -, Transactions of Japanese Society for Medical and Biological Engineering, Vol. 52, Pages O-150-O-151, 2014", "index": "Scopus: Conference series", "if": null, "tags": ["Optics"]},
+  {"year": 2014, "kind": "intl-journal", "citation": "Kohei Yamamoto, Tran Trung Nghia, Takeshi Namita, Yuji Kato, Koichi Shimizu, Image improvement of absorbing structure in turbid medium for optical transillumination imaging of biological body, IEICE Technical Report, vol. 113, no. 499, 115-120, 2014", "index": "Tạp chí quốc tế khác", "if": null, "tags": ["Optics"]},
+  {"year": 2014, "kind": "intl-conf", "citation": "Kohei Yamamoto, Trung Nghia Tran, Takeshi Namita, Yuji Kato, Koichi Shimizu, Depth estimation of absorbing object in turbid medium using two wavelengths – For high resolution in transillumination imaging of biological body –, The 53rd Annual Conference of Japanese Society for Medical and Biological Engineering, 2014, Sendai()", "index": "", "if": null, "tags": ["Optics"]},
+  {"year": 2014, "kind": "intl-journal", "citation": "Tran Trung Nghia, Kohei Yamamoto, Takeshi Namita, Yuji Kato, Koichi Shimizu, 3D reconstruction of internal structure of animal body using near-infrared light, Proc. SPIE, 8952, 89521A:1-6, 2014", "index": "Scopus: Conference series", "if": 0.17, "tags": ["Optics"]},
+  {"year": 2014, "kind": "intl-conf", "citation": "Trung Nghia Tran, Kohei Yamamoto, Takeshi Namita, Yuji Kato, Koichi Shimizu, Development of new optical CT for 3D animal imaging - Practical technique using transillumination images -, Biomed. Imag. Sensing Conf., part of Opt. & Photon. Int. 2014 Cong., 2014, Yokohama()", "index": "", "if": null, "tags": ["Optics", "Sensing"]},
+  {"year": 2014, "kind": "intl-journal", "citation": "Trung Nghia Tran, Kohei Yamamoto, Takeshi Namita, Yuji Kato, Koichi Shimizu, Development of new optical CT for 3D animal imaging using NIR transillumination images, IEICE Technical Report, vol. 114, no. 79, 71 - 76, 2014", "index": "Tạp chí quốc tế khác", "if": null, "tags": ["Optics"]},
+  {"year": 2014, "kind": "intl-journal", "citation": "Trung Nghia Tran, Kohei Yamamoto, Takeshi Namita, Yuji Kato, Koichi Shimizu, Three-dimensional transillumination image reconstruction for small animal with new scattering suppression technique, Biomedical Optics Express, Vol. 5, Iss. 5, 1321-1335, 2014", "index": "Web of Science: SCIE", "if": 3.648, "tags": ["Optics"]},
+  {"year": 2013, "kind": "intl-conf", "citation": "Kohei Yamamoto, Hiroyuki Tananka, Tran Trung Nghia, Takeshi Namita, Yuji Kato, Koichi Shimizu, Attempt for image improvement of absorbing objects using point spread function in transillumination imaging of biological body, Optics & Photonics Japan 2013, 2013, Nara()", "index": "", "if": null, "tags": ["Optics"]},
+  {"year": 2013, "kind": "intl-conf", "citation": "Tran Trung Nghia, Kohei Yamamoto, Takeshi Namita, Yuji Kato, Koichi Shimizu, 3D image reconstruction of internal structure of biological body by scattering suppression with point spread function, Optics & Photonics Japan 2013, 2013, Nara()", "index": "", "if": null, "tags": ["Optics"]},
+  {"year": 2013, "kind": "intl-journal", "citation": "Tran Trung Nghia, Takeshi Namita, Yuji Kato, Koichi Shimizu, Application of fluorescent PSF for 3D reconstruction of absorbing structure using slab transillumination images, Proceedings of the Annual International Conference of the IEEE Engineering in Medicine and Biology Society, EMBS, 2013, 2644-2647, 2013", "index": "Scopus: Book series", "if": 0.309, "tags": ["Optics"]},
+  {"year": 2013, "kind": "intl-conf", "citation": "Tran Trung Nghia, Takeshi Namita, Yuji Kato, Koichi Shimizu, Development of new optical CT for 3D animal imaging, - Practical technique using transillumination images -, The 16th Seoul National University - Hokkaido University Joint Symposium, 2013, Seoul()", "index": "", "if": null, "tags": ["Optics"]},
+  {"year": 2012, "kind": "intl-conf", "citation": "Tran TrungNghia, Kohei Yamamoto, Takeshi Namita, Yuji Kato, Koichi Shimizu, Development of Scattering Suppression Technique for Reconstruction of Absorption Structure using Point Spread Function for Cylindrical Scattering Medium, Optics&Photonics Japan 2012, 2012, Tokyo()", "index": "", "if": null, "tags": ["Optics"]},
+  {"year": 2011, "kind": "dom-journal", "citation": "Bùi Phương Anh, Trần Trung Nghĩa, Trần Minh Thái, Mô phỏng Monte Carlo sự lan truyền chùm tia laze công suất thấp trong mô ở vùng ngực và vùng chậu hông, Tạp chí Khoa học và Công nghệ, Vol. 80, 65-69, 2011", "index": "", "if": null, "tags": ["Optics"]},
+  {"year": 2011, "kind": "intl-conf", "citation": "Koichi Shimizu, Naoya Tobisawa, Trung Nghia Tran, Takeshi Namita and Yuji Kato, Application of transillumination imaging to injection assist system, The 4th International Conference on the Development of Biomedical Engineering, 2011, Hồ Chí Minh()", "index": "", "if": null, "tags": ["Optics"]},
+  {"year": 2011, "kind": "dom-journal", "citation": "Trung Nghia TRAN, Takeshi Namita, Yuji Kato, Koichi Shimizu, 3D reconstruction of internal structure of animal body using NIR light - Preliminary results for feasibility study -, Tạp chí Khoa học và Công nghệ, Vol. 49, No. 5A, 76-79, 2011", "index": "", "if": null, "tags": ["Optics"]},
+  {"year": 2011, "kind": "intl-conf", "citation": "Trung Nghia Tran, Takeshi Namita, Yuji Kato and Koichi Shimizu, Feasibility study for 3D reconstruction of internal structure of animal body using NIR light, The 4th International Conference on the Development of Biomedical Engineering, 2011, Hồ Chí Minh()", "index": "", "if": null, "tags": ["Optics"]},
+  {"year": 2007, "kind": "intl-conf", "citation": "J.F. Vidal, R.Tran, O. Litaize, D. Bernard, A. Santamarina, C. Vaglio-Gaudard, NEW MODELLING OF LWR ASSEMBLIES USING THE APOLLO2 CODE PACKAGE, Joint International Topical Meeting on Mathematics & Computation and Supercomputing in Nuclear Applications (M&C + SNA 2007), 2007, Monterey, California()", "index": "", "if": null, "tags": []},
+];
+
+</script>
+<script>
+(function () {
+  var TOPIC_LABEL = {
+    EIT: 'EIT', MWT: 'Microwave', AI: 'Deep learning',
+    Optics: 'Optical imaging', Sensing: 'Sensing', Laser: 'Laser therapy'
+  };
+
+  var state = { kind: 'all', topic: 'all' };
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  // In đậm tên tác giả chính trong trích dẫn.
+  // Escape HTML trước, chèn ký tự đánh dấu tạm (U+0001/U+0002), rồi mới đổi thành thẻ <span>.
+  // Làm hai bước như vậy để tên tác giả không bao giờ bị hiểu nhầm là mã HTML.
+  var MARK_OPEN = '\u0001', MARK_CLOSE = '\u0002';
+
+  function highlight(text) {
+    var out = esc(text);
+    (window.HIGHLIGHT_AUTHORS || []).forEach(function (name) {
+      var safe = esc(name);
+      if (out.indexOf(safe) === -1) return;
+      out = out.split(safe).join(MARK_OPEN + safe + MARK_CLOSE);
+    });
+    return out.split(MARK_OPEN).join('<span class="me">')
+              .split(MARK_CLOSE).join('</span>');
+  }
+
+  function badge(p) {
+    var out = '';
+    if (/Web of Science: SCIE/.test(p.index))      out += '<span class="tag">SCIE</span>';
+    else if (/Web of Science: ESCI/.test(p.index)) out += '<span class="tag">ESCI</span>';
+    else if (/Scopus/.test(p.index))               out += '<span class="tag alt">Scopus</span>';
+    else if (/IEEE/.test(p.index))                 out += '<span class="tag alt">IEEE</span>';
+    if (p.if) out += '<span class="tag alt">IF ' + p.if + '</span>';
+    return out;
+  }
+
+  function render() {
+    var list = PUBLICATIONS.filter(function (p) {
+      var topicOk = state.topic === 'all'
+                 || (state.topic === 'none' ? p.tags.length === 0
+                                            : p.tags.indexOf(state.topic) !== -1);
+      return (state.kind === 'all' || p.kind === state.kind) && topicOk;
+    });
+
+    var box = document.getElementById('pub-list');
+    var counter = document.getElementById('pub-count');
+    counter.textContent = list.length + ' of ' + PUBLICATIONS.length + ' publications shown';
+
+    if (!list.length) {
+      box.innerHTML = '<p class="muted">No publications match this combination of filters.</p>';
+      return;
+    }
+
+    var html = '', lastYear = null, n = list.length;
+
+    list.forEach(function (p, i) {
+      if (p.year !== lastYear) {
+        html += '<div class="pub-year">' + p.year + '</div>';
+        lastYear = p.year;
+      }
+
+      var topics = p.tags.map(function (t, j) {
+        return '<span class="tag' + (j % 2 ? ' alt' : '') + '">' + esc(TOPIC_LABEL[t] || t) + '</span>';
+      }).join('');
+
+      html +=
+        '<div class="pub">' +
+          '<div class="idx">[' + (n - i) + ']</div>' +
+          '<div>' +
+            '<div class="citation">' + highlight(p.citation) + '</div>' +
+            '<div class="tags">' + badge(p) + topics + '</div>' +
+          '</div>' +
+        '</div>';
+    });
+
+    box.innerHTML = html;
+  }
+
+  function wire(id, key) {
+    document.getElementById(id).addEventListener('click', function (e) {
+      var btn = e.target.closest('.chip');
+      if (!btn) return;
+      this.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('active'); });
+      btn.classList.add('active');
+      state[key] = btn.dataset.filter;
+      render();
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    render();
+    wire('kind-filters', 'kind');
+    wire('topic-filters', 'topic');
+  });
+})();
+</script>
+
+</body>
+</html>

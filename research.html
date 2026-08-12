@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research — Sensor and Imaging Lab</title>
+<meta name="description" content="Research areas: NIR transillumination imaging, electrical impedance tomography, microwave imaging, deep learning for biomedical images, optical and electrochemical sensing, laser therapy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/main.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="mark">SAIL</span> Sensor and Imaging Lab</a>
+    <nav id="nav-links" class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="research.html">Research</a>
+      <a href="publications.html">Publications</a>
+      <a href="members.html">People</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme">☾</button>
+    <button id="nav-toggle" class="icon-btn nav-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" style="padding:64px 0 52px">
+  <div class="wrap">
+    <span class="eyebrow">Research</span>
+    <h1>Non-invasive sensing, and the inverse problems behind it</h1>
+    <p class="lead" style="max-width:66ch">
+      Six directions, one underlying question: given measurements collected on the surface, what is
+      the distribution of optical, electrical, or dielectric properties inside? We approach it by
+      pairing accurate physical modelling with components learned from data — and by building the
+      hardware ourselves, at a cost that makes deployment realistic.
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================== NIR -->
+<section id="nir">
+  <div class="wrap narrow prose">
+    <span class="eyebrow">Area 01</span>
+    <h2>NIR Transillumination Imaging and Optical CT</h2>
+    <p>
+      Near-infrared light passes through several centimetres of tissue, but scattering blurs any
+      structure it encounters. Our long-running effort — begun during doctoral work at Hokkaido
+      University and continued at HCMUT — is to undo that blur well enough to recover three-dimensional
+      internal structure from transillumination images alone.
+    </p>
+
+    <h3>What we have shown</h3>
+    <ul>
+      <li>Scattering suppression using a point-spread function derived for slab and cylindrical scattering media, enabling 3D reconstruction of absorbing structures in small animals (<em>Biomedical Optics Express</em>, 2014).</li>
+      <li>Depth estimation of absorbing structures using two-wavelength measurements and PSF analysis.</li>
+      <li>Deep-learning-based 3D imaging through turbid media, including reconstruction from a limited range of viewing angles (<em>Biomedical Optics Express</em> 2021; <em>Applied Sciences</em> 2023, 2024).</li>
+      <li>A large open-access transillumination imaging dataset released to support optical CT development (<em>Scientific Data</em>, 2025).</li>
+      <li>Practical vein imaging with low-cost cameras — the same physics applied to injection assistance.</li>
+    </ul>
+
+    <blockquote>
+      Releasing the dataset mattered as much as the algorithm. Optical CT has no shared benchmark;
+      without one, methods cannot be compared honestly.
+    </blockquote>
+  </div>
+</section>
+
+<!-- ============================================================== EIT -->
+<section id="eit" class="alt">
+  <div class="wrap narrow prose">
+    <span class="eyebrow">Area 02</span>
+    <h2>Electrical Impedance Tomography</h2>
+    <p>
+      EIT injects small alternating currents through surface electrodes and reconstructs the internal
+      conductivity distribution from the resulting boundary voltages. It is radiation-free, inexpensive,
+      and fast enough for continuous monitoring — but its spatial resolution degrades sharply with depth,
+      and reconstructions are highly sensitive to model error.
+    </p>
+    <p>
+      Our VNU-HCM type-B project on real-time EIT combined with machine learning (B2024-20-16, 2024–2026)
+      was rated <strong>Excellent</strong> at completion.
+    </p>
+
+    <h3>What we have shown</h3>
+    <ul>
+      <li>Frequency-dependent contrast enhancement that discriminates conductive from non-conductive inclusions (<em>Applied Sciences</em>, 2024).</li>
+      <li>Wave-weighted modulation for improved reconstruction quality (<em>IEEE Access</em>, 2024).</li>
+      <li>An approximate point-spread function for EIT — carrying an idea from optics into the electrical domain (<em>IEEE Access</em>, 2024).</li>
+      <li>Cole parameter estimation for calibrating EIT hardware (<em>IEEE Access</em>, 2025).</li>
+      <li>A systematic comparison of ISTA and FISTA iterative solvers for EIT reconstruction (<em>Journal of Electrical Bioimpedance</em>, 2025).</li>
+      <li>Impedance-based gesture recognition using machine learning, and low-cost prototypes validated on tissue-mimicking phantoms.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================== MWT -->
+<section id="mwt">
+  <div class="wrap narrow prose">
+    <span class="eyebrow">Area 03</span>
+    <h2>Microwave Imaging</h2>
+    <p>
+      Our newest direction. Microwave tomography illuminates tissue with electromagnetic waves in the
+      sub-GHz to GHz range and recovers the complex permittivity distribution from scattered fields.
+      The contrast between healthy and malignant breast tissue is substantial, but multiple scattering
+      makes the inverse problem strongly nonlinear — Born and Rytov approximations hold only at low contrast.
+    </p>
+
+    <h3>Current work</h3>
+    <ul>
+      <li>Ultra-wideband microstrip antenna design for microwave breast imaging.</li>
+      <li>Sensitivity of reconstruction quality to tumour size, presented at <em>IEEE MTT-S IMBioC 2025</em> (Kaohsiung, Taiwan).</li>
+      <li>Longer term: multi-frequency inversion with dispersive tissue models, and shared phantom protocols so that microwave and impedance results can be compared on the same targets.</li>
+    </ul>
+
+    <div class="note">
+      This area is at an early stage. We are actively looking for students and collaborators with
+      backgrounds in computational electromagnetics and antenna design.
+    </div>
+  </div>
+</section>
+
+<!-- =============================================================== DL -->
+<section id="dl" class="alt">
+  <div class="wrap narrow prose">
+    <span class="eyebrow">Area 04</span>
+    <h2>Deep Learning for Biomedical Images</h2>
+    <p>
+      Networks that map measurements directly to images can look impressive on a held-out test set and
+      still fabricate structure when the input distribution shifts. Our preference is to keep the physical
+      model as the backbone and let the network handle what the model describes poorly — scattering,
+      residual model error, or perceptual structure the forward operator never captured.
+    </p>
+
+    <h3>Threads</h3>
+    <ul>
+      <li><strong>Learned scattering suppression</strong> — recovering de-blurred 3D structure from transillumination images, including from limited viewing angles.</li>
+      <li><strong>Depth regression</strong> — comparing CNN architectures for estimating vein depth in NIR imaging (<em>IEEE Access</em>, 2025).</li>
+      <li><strong>Diagnostic imaging</strong> — region-of-interest optimisation for mammographic breast cancer detection (<em>Applied Sciences</em>, 2023), lumbar spine degeneration with Vision Transformers, diabetic retinopathy staging, retinal OCT damage prediction, chest X-ray analysis.</li>
+      <li><strong>Microscopy</strong> — label-free brain cell segmentation and detection on the LIVECell dataset.</li>
+      <li><strong>Signals</strong> — impedance-based gesture recognition, knee osteoarthritis classification, time-series anomaly detection.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ========================================================== SENSING -->
+<section id="sensing">
+  <div class="wrap narrow prose">
+    <span class="eyebrow">Area 05</span>
+    <h2>Optical and Electrochemical Sensing</h2>
+    <p>
+      Alongside imaging, we develop point measurement systems — the same optical and electrical physics,
+      applied without spatial reconstruction. A recurring goal is that the design should be reproducible
+      by others, so we publish hardware and firmware openly where we can.
+    </p>
+
+    <h3>Systems we have built</h3>
+    <ul>
+      <li><strong>Non-invasive blood glucose monitoring</strong> — an open-source multi-wavelength sensing system (<em>Scientific Reports</em>, 2025), supported by studies of glucose molar absorptivity from visible to mid-infrared and transillumination-mode measurements at 660/780 nm.</li>
+      <li><strong>P-EcStat</strong> — a versatile photoelectrochemical and electrochemical sensing platform with a smartphone interface over Bluetooth Low Energy (<em>Applied Sciences</em>, 2024).</li>
+      <li><strong>Non-enzymatic glucose biosensors</strong> — pH-controlled copper(II) oxide morphology and TiO₂/g-C₃N₄ photocatalysts studied by density functional theory.</li>
+      <li><strong>Food quality assessment</strong> — VIS–NIR and laser backscattering imaging for fruit ripeness and pesticide residue detection.</li>
+      <li><strong>Microfluidics</strong> — low-cost PDMS chips from micro-milled PMMA moulds, and vacuum-actuated peristaltic micropumps for low-hemolysis plasma extraction.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ LASER -->
+<section id="laser" class="alt">
+  <div class="wrap narrow prose">
+    <span class="eyebrow">Area 06</span>
+    <h2>Low-Level Laser Therapy and Monte Carlo Simulation</h2>
+    <p>
+      The lab's oldest line of work, and the one that has reached patients most directly. Monte Carlo
+      modelling of low-level laser light propagation through skin, muscle, and bone informs the design of
+      treatment heads; the resulting devices have been transferred to hospitals and clinics across Vietnam.
+    </p>
+
+    <h3>Scope</h3>
+    <ul>
+      <li>Monte Carlo simulation of laser propagation to the tibia, the back, the knee joint, and the pelvic region.</li>
+      <li>Optical needles for intravenous laser therapy, and photo-acupuncture heads.</li>
+      <li>Clinical applications studied with collaborators: sciatica, knee osteoarthritis, burns, and periodontitis.</li>
+      <li>Over 20 technology transfer contracts for low-level semiconductor laser treatment devices and optical needles (2021–2024).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- =========================================================== PROJECT -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Funding</span>
+    <h2>Ongoing projects</h2>
+    <div class="grid grid-2" style="margin-top:26px">
+      <div class="card">
+        <h3>Deep learning for tumour detection in diagnostic imaging</h3>
+        <p class="muted">DS.C2025.20-16 · VNU-HCM type C · 2025–2027 · 120 M VND</p>
+      </div>
+      <div class="card">
+        <h3>Non-invasive blood glucose monitoring with visible and infrared light</h3>
+        <p class="muted">VL2024-20-01 · National Physics Programme · 2024–2026 · 470 M VND</p>
+      </div>
+      <div class="card">
+        <h3>Real-time electrical impedance tomography with machine learning</h3>
+        <p class="muted">B2024-20-16 · VNU-HCM type B · 2024–2026 · 820 M VND · completed with rating <strong>Excellent</strong></p>
+      </div>
+      <div class="card">
+        <h3>Low-cost PDMS microfluidic chips from CNC-milled PMMA moulds</h3>
+        <p class="muted">C2024-20-08 · VNU-HCM type C · 2024–2025 · 150 M VND</p>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:22px;font-size:.93rem">
+      Fifteen funded projects since 2000, including nanostructured multidimensional materials for
+      photoelectrochemical sensing (B2022-20-01, 950 M VND) and optical scoliosis screening (C2022-20-02).
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>Sensor and Imaging Lab</h4>
+        <p>Faculty of Applied Science<br>
+        Ho Chi Minh City University of Technology (HCMUT), VNU-HCM<br>
+        268 Ly Thuong Kiet St., Dien Hong Ward, Ho Chi Minh City, Vietnam</p>
+      </div>
+      <div>
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="publications.html">Publications</a></li>
+          <li><a href="members.html">People</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Elsewhere</h4>
+        <ul>
+          <li><a href="mailto:ttnghia@hcmut.edu.vn">ttnghia@hcmut.edu.vn</a></li>
+          <li><a href="https://scholar.google.com/" rel="noopener">Google Scholar</a></li>
+          <li><a href="https://hcmut.edu.vn/" rel="noopener">HCMUT</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">© <span class="js-year">2026</span> Sensor and Imaging Lab, HCMUT. Static site hosted on GitHub Pages.</div>
+  </div>
+</footer>
+
+</body>
+</html>

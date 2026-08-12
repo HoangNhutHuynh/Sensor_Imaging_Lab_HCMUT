@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publications — Sensor and Imaging Lab</title>
+<meta name="description" content="Complete list of 121 publications from the Sensor and Imaging Lab, HCMUT, filterable by venue type and research topic.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/main.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="mark">SAIL</span> Sensor and Imaging Lab</a>
+    <nav id="nav-links" class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="research.html">Research</a>
+      <a href="publications.html">Publications</a>
+      <a href="members.html">People</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme">☾</button>
+    <button id="nav-toggle" class="icon-btn nav-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" style="padding:64px 0 48px">
+  <div class="wrap">
+    <span class="eyebrow">Publications</span>
+    <h1>121 publications, 2007–2026</h1>
+    <p class="lead" style="max-width:62ch">
+      Journal articles, conference proceedings, and book chapters. Impact factors and indexing status are
+      taken from the lab's official record. See also
+      <a href="https://scholar.google.com/" rel="noopener">Google Scholar</a>.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+
+    <div style="margin-bottom:8px"><span class="eyebrow" style="margin-bottom:0">Venue</span></div>
+    <div class="filters" id="kind-filters">
+      <button class="chip active" data-filter="all" type="button">All</button>
+      <button class="chip" data-filter="intl-journal" type="button">International journals &amp; proceedings</button>
+      <button class="chip" data-filter="intl-conf" type="button">International conferences</button>
+      <button class="chip" data-filter="dom-journal" type="button">Domestic journals</button>
+      <button class="chip" data-filter="dom-conf" type="button">Domestic conferences</button>
+    </div>
+
+    <div style="margin-bottom:8px"><span class="eyebrow" style="margin-bottom:0">Topic</span></div>
+    <div class="filters" id="topic-filters">
+      <button class="chip active" data-filter="all" type="button">All topics</button>
+      <button class="chip" data-filter="Optics" type="button">Optical imaging</button>
+      <button class="chip" data-filter="EIT" type="button">EIT</button>
+      <button class="chip" data-filter="MWT" type="button">Microwave</button>
+      <button class="chip" data-filter="AI" type="button">Deep learning</button>
+      <button class="chip" data-filter="Sensing" type="button">Sensing</button>
+      <button class="chip" data-filter="Laser" type="button">Laser therapy</button>
+      <button class="chip" data-filter="none" type="button">Other</button>
+    </div>
+
+    <p id="pub-count" class="muted" style="font-size:.92rem;margin-bottom:6px"></p>
+
+    <div id="pub-list">
+      <p class="muted">Loading publication list…</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>Sensor and Imaging Lab</h4>
+        <p>Faculty of Applied Science<br>
+        Ho Chi Minh City University of Technology (HCMUT), VNU-HCM<br>
+        268 Ly Thuong Kiet St., Dien Hong Ward, Ho Chi Minh City, Vietnam</p>
+      </div>
+      <div>
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="publications.html">Publications</a></li>
+          <li><a href="members.html">People</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Elsewhere</h4>
+        <ul>
+          <li><a href="mailto:ttnghia@hcmut.edu.vn">ttnghia@hcmut.edu.vn</a></li>
+          <li><a href="https://scholar.google.com/" rel="noopener">Google Scholar</a></li>
+          <li><a href="https://hcmut.edu.vn/" rel="noopener">HCMUT</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">© <span class="js-year">2026</span> Sensor and Imaging Lab, HCMUT. Static site hosted on GitHub Pages.</div>
+  </div>
+</footer>
+
+<script src="assets/js/publications.js"></script>
+<script>
+(function () {
+  var TOPIC_LABEL = {
+    EIT: 'EIT', MWT: 'Microwave', AI: 'Deep learning',
+    Optics: 'Optical imaging', Sensing: 'Sensing', Laser: 'Laser therapy'
+  };
+
+  var state = { kind: 'all', topic: 'all' };
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  // In đậm tên tác giả chính trong trích dẫn.
+  // Escape HTML trước, chèn ký tự đánh dấu tạm (U+0001/U+0002), rồi mới đổi thành thẻ <span>.
+  // Làm hai bước như vậy để tên tác giả không bao giờ bị hiểu nhầm là mã HTML.
+  var MARK_OPEN = '\u0001', MARK_CLOSE = '\u0002';
+
+  function highlight(text) {
+    var out = esc(text);
+    (window.HIGHLIGHT_AUTHORS || []).forEach(function (name) {
+      var safe = esc(name);
+      if (out.indexOf(safe) === -1) return;
+      out = out.split(safe).join(MARK_OPEN + safe + MARK_CLOSE);
+    });
+    return out.split(MARK_OPEN).join('<span class="me">')
+              .split(MARK_CLOSE).join('</span>');
+  }
+
+  function badge(p) {
+    var out = '';
+    if (/Web of Science: SCIE/.test(p.index))      out += '<span class="tag">SCIE</span>';
+    else if (/Web of Science: ESCI/.test(p.index)) out += '<span class="tag">ESCI</span>';
+    else if (/Scopus/.test(p.index))               out += '<span class="tag alt">Scopus</span>';
+    else if (/IEEE/.test(p.index))                 out += '<span class="tag alt">IEEE</span>';
+    if (p.if) out += '<span class="tag alt">IF ' + p.if + '</span>';
+    return out;
+  }
+
+  function render() {
+    var list = PUBLICATIONS.filter(function (p) {
+      var topicOk = state.topic === 'all'
+                 || (state.topic === 'none' ? p.tags.length === 0
+                                            : p.tags.indexOf(state.topic) !== -1);
+      return (state.kind === 'all' || p.kind === state.kind) && topicOk;
+    });
+
+    var box = document.getElementById('pub-list');
+    var counter = document.getElementById('pub-count');
+    counter.textContent = list.length + ' of ' + PUBLICATIONS.length + ' publications shown';
+
+    if (!list.length) {
+      box.innerHTML = '<p class="muted">No publications match this combination of filters.</p>';
+      return;
+    }
+
+    var html = '', lastYear = null, n = list.length;
+
+    list.forEach(function (p, i) {
+      if (p.year !== lastYear) {
+        html += '<div class="pub-year">' + p.year + '</div>';
+        lastYear = p.year;
+      }
+
+      var topics = p.tags.map(function (t, j) {
+        return '<span class="tag' + (j % 2 ? ' alt' : '') + '">' + esc(TOPIC_LABEL[t] || t) + '</span>';
+      }).join('');
+
+      html +=
+        '<div class="pub">' +
+          '<div class="idx">[' + (n - i) + ']</div>' +
+          '<div>' +
+            '<div class="citation">' + highlight(p.citation) + '</div>' +
+            '<div class="tags">' + badge(p) + topics + '</div>' +
+          '</div>' +
+        '</div>';
+    });
+
+    box.innerHTML = html;
+  }
+
+  function wire(id, key) {
+    document.getElementById(id).addEventListener('click', function (e) {
+      var btn = e.target.closest('.chip');
+      if (!btn) return;
+      this.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('active'); });
+      btn.classList.add('active');
+      state[key] = btn.dataset.filter;
+      render();
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    render();
+    wire('kind-filters', 'kind');
+    wire('topic-filters', 'topic');
+  });
+})();
+</script>
+
+</body>
+</html>
